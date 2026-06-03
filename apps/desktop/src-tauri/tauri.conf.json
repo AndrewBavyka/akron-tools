@@ -1,0 +1,49 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "productName": "BrowseryTools",
+  "version": "0.1.0",
+  "identifier": "com.holding.browserytools",
+  "build": {
+    "beforeDevCommand": "npm --prefix ../../apps/web run dev",
+    "beforeBuildCommand": "npm --prefix ../../apps/web run build",
+    "devUrl": "http://localhost:5173",
+    "frontendDist": "../../../apps/web/dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "BrowseryTools",
+        "width": 1280,
+        "height": 800,
+        "minWidth": 900,
+        "minHeight": 600,
+        "decorations": true,
+        "fullscreen": false,
+        "transparent": false,
+        "windowEffects": {
+          "effects": ["mica"],
+          "state": "active"
+        }
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' http://localhost:8000 https://*.holding.local"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["msi", "nsis", "dmg", "app"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "publisher": "Holding Name",
+    "macOS": {
+      "minimumSystemVersion": "11.0"
+    }
+  }
+}

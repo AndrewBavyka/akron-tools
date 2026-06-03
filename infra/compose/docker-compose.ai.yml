@@ -1,0 +1,32 @@
+# AI-сервисы под профилем "ai": docker compose --profile ai up -d
+# (или `just up-ai`). Без профиля не поднимаются — не всем разработчикам нужны.
+name: browserytools-dev
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: bt-ollama
+    profiles: ['ai']
+    ports:
+      - '127.0.0.1:11434:11434'
+    volumes:
+      - ollama-data:/root/.ollama
+    restart: unless-stopped
+
+  litellm:
+    image: ghcr.io/berriai/litellm:main-stable
+    container_name: bt-litellm
+    profiles: ['ai']
+    ports:
+      - '127.0.0.1:4000:4000'
+    environment:
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:-sk-dev-key}
+    volumes:
+      - ./litellm-config.yaml:/app/config.yaml:ro
+    command: --config /app/config.yaml --port 4000
+    depends_on:
+      - ollama
+    restart: unless-stopped
+
+volumes:
+  ollama-data:

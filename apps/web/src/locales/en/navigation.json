@@ -1,0 +1,28 @@
+{
+  "sidebarTitle": "Categories",
+  "categories": {
+    "documents": "Documents",
+    "images": "Images",
+    "video": "Video",
+    "audio": "Audio",
+    "text": "Text",
+    "data": "Data",
+    "dev": "Development",
+    "design": "Design",
+    "math": "Math",
+    "productivity": "Productivity",
+    "ai": "AI"
+  },
+  "sidebar": {
+    "search": "Search",
+    "featured": "Featured",
+    "popular": "Popular",
+    "favorites": "Favorites",
+    "categories": "Categories",
+    "user": "Employee"
+  },
+  "comingSoon": {
+    "title": "This section is coming soon",
+    "description": "We are preparing this section. Check back later."
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "appName": "Browsery Tools",
+  "actions": {
+    "reload": "Reload",
+    "search": "Search",
+    "goHome": "Go home"
+  },
+  "theme": {
+    "label": "Theme",
+    "toggle": "Toggle theme",
+    "light": "Light theme",
+    "dark": "Dark theme"
+  },
+  "language": {
+    "label": "Language",
+    "ru": "Русский",
+    "en": "English"
+  },
+  "profile": {
+    "label": "Profile"
+  },
+  "error": {
+    "title": "Something went wrong",
+    "description": "An unexpected error occurred. Try reloading the page."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The link may be outdated or the page was moved."
+  }
+}

@@ -1,0 +1,92 @@
+/* Порядок важен: tailwindcss всегда импортируется первым (см. доки HeroUI v3). */
+@import 'tailwindcss';
+@import '@heroui/styles';
+
+/* Явно добавляем workspace-пакеты в источники контента Tailwind — авто-детект может
+   ограничиться корнем Vite (apps/web) и не увидеть классы из packages/ui. */
+@source '../../../../packages/ui/src';
+
+/* Шкала радиусов токенов `rounded-small|medium|large`.
+   HeroUI v3 даёт только `--radius`/`--radius-xl`, поэтому утилиты `rounded-small/medium/large`
+   сами по себе ПУСТЫЕ (Tailwind 4 генерирует `rounded-<key>` из `--radius-<key>`).
+   Регистрируем их здесь — это единственная точка, меняющая «округлость» всего UI
+   (App Store-вид: щедрые скругления). Не конфликтует с `--radius` компонентов HeroUI. */
+@theme {
+  --radius-small: 0.625rem; /* 10px — компактные инпуты */
+  --radius-medium: 0.75rem; /* 12px — значки инструментов, пункты Listbox, иконки в меню */
+  --radius-large: 1.375rem; /* 22px — карточки, контейнеры сайдбара, модалки */
+}
+
+/* Tailwind 4: вариант dark: следует за классом .dark на <html> (его ставит src/lib/theme.ts),
+   а не за prefers-color-scheme — чтобы совпадать с темизацией HeroUI. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Liquid Glass-утилиты (liquid-glass / liquid-glass-strong). Импортируем ПОСЛЕ @heroui/styles
+   и после @custom-variant dark — внутри утилит используется @variant dark. */
+@import './liquid-glass.css';
+
+/**
+ * Фон всего приложения. Liquid-glass-поверхности (сайдбар, значки) почти не видны
+ * над плоским цветом — поэтому даём мягкий «серый» градиент в духе macOS App Store:
+ * лёгкое свечение сверху-центра (как баннер) + диагональный grey-перелив для глубины.
+ * Всё на токенах (`--color-background`/`--accent`/`--foreground`) → адаптивно по теме.
+ */
+@utility app-surface {
+  background-color: var(--color-background);
+  background-image:
+    radial-gradient(
+      120% 80% at 50% -20%,
+      color-mix(in oklab, var(--accent) 10%, transparent) 0%,
+      transparent 55%
+    ),
+    linear-gradient(
+      150deg,
+      color-mix(in oklab, var(--foreground) 8%, transparent) 0%,
+      transparent 45%
+    ),
+    linear-gradient(
+      0deg,
+      color-mix(in oklab, var(--foreground) 4%, transparent) 0%,
+      transparent 28%
+    );
+  background-attachment: fixed;
+}
+
+/**
+ * Переходы страниц (View Transitions API, включён в router.tsx). Слайд справа-налево
+ * только у контента (`<main>` помечен `view-transition-name: main-content`): входящая
+ * страница въезжает справа, уходящая слегка уезжает влево — как push в iOS/App Store.
+ * Сайдбар/хром (root) — короткий кроссфейд, поэтому визуально неподвижны.
+ * Отключается при prefers-reduced-motion (см. liquid-glass.css).
+ */
+@keyframes vt-content-in {
+  from {
+    opacity: 0;
+    transform: translateX(8%);
+  }
+}
+
+@keyframes vt-content-out {
+  to {
+    opacity: 0;
+    transform: translateX(-3%);
+  }
+}
+
+::view-transition-old(main-content) {
+  animation: 200ms cubic-bezier(0.32, 0.72, 0, 1) both vt-content-out;
+}
+
+::view-transition-new(main-content) {
+  animation: 320ms cubic-bezier(0.32, 0.72, 0, 1) both vt-content-in;
+}
+
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+::view-transition-old(root) {
+  animation: 120ms ease both vt-fade-out;
+}

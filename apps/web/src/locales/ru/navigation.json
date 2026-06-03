@@ -1,0 +1,28 @@
+{
+  "sidebarTitle": "Категории",
+  "categories": {
+    "documents": "Документы",
+    "images": "Изображения",
+    "video": "Видео",
+    "audio": "Аудио",
+    "text": "Текст",
+    "data": "Данные",
+    "dev": "Разработка",
+    "design": "Дизайн",
+    "math": "Математика",
+    "productivity": "Продуктивность",
+    "ai": "AI"
+  },
+  "sidebar": {
+    "search": "Поиск",
+    "featured": "Актуальное",
+    "popular": "Популярное",
+    "favorites": "Избранное",
+    "categories": "Категории",
+    "user": "Сотрудник"
+  },
+  "comingSoon": {
+    "title": "Раздел скоро появится",
+    "description": "Мы готовим этот раздел. Загляните позже."
+  }
+}

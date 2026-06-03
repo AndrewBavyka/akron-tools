@@ -1,0 +1,54 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+.next/
+.turbo/
+.vite/
+*.tsbuildinfo
+
+# Tauri / Rust
+target/
+# Tauri-генерируемые схемы/иконки (Cargo.lock — коммитим, см. CLAUDE.md)
+apps/desktop/src-tauri/gen/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Test / coverage
+coverage/
+htmlcov/
+.coverage
+*.lcov
+
+# Playwright
+playwright-report/
+test-results/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Env / secrets (только через env, см. CLAUDE.md)
+.env
+.env.local
+.env.*.local
+
+# Локальные данные сервисов (docker volumes, выгрузки)
+infra/compose/data/
+*.local
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/

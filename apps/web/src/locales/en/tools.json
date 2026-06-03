@@ -1,0 +1,132 @@
+{
+  "beta": "Beta",
+  "breadcrumbHome": "Home",
+  "back": "Back",
+  "relatedTools": "Related tools",
+  "searchResults": "Search results",
+  "nothingFound": "Nothing found for “{{query}}”",
+  "openPalette": "Search (Cmd+K)",
+  "dropzone": {
+    "prompt": "Drag a file here or click to choose",
+    "dropHere": "Drop to upload",
+    "hint": "Up to {{size}} MB. Types: {{types}}",
+    "anyType": "any",
+    "inputLabel": "Choose file",
+    "uploading": "Uploading",
+    "remove": "Remove file",
+    "errors": {
+      "tooMany": "You can select at most {{count}} files",
+      "badType": "Unsupported file type. Allowed: {{types}}",
+      "tooLarge": "File is larger than {{size}} MB"
+    }
+  },
+  "progress": {
+    "running": "Processing…",
+    "cancel": "Cancel"
+  },
+  "actions": {
+    "run": "Run",
+    "clear": "Clear",
+    "add": "Add files"
+  },
+  "files": {
+    "count_one": "{{count}} file",
+    "count_other": "{{count}} files"
+  },
+  "preview": {
+    "firstPage": "First page preview",
+    "unavailable": "Preview unavailable"
+  },
+  "result": {
+    "title": "Done",
+    "download": "Download",
+    "reset": "Reset"
+  },
+  "errorBoundary": {
+    "title": "Tool error",
+    "description": "Something went wrong while running the tool. Please try again.",
+    "retry": "Retry"
+  },
+  "comingSoon": {
+    "title": "Coming soon",
+    "description": "This tool is under construction — the logic will arrive in an upcoming update."
+  },
+  "palette": {
+    "title": "Find tools",
+    "placeholder": "Find a tool…",
+    "results": "Matching tools",
+    "empty": "Nothing found"
+  },
+  "pdf": {
+    "merge": {
+      "keepBookmarks": "Keep bookmarks",
+      "order": "File order (drag to reorder)",
+      "moveUp": "Up",
+      "moveDown": "Down",
+      "needTwo": "Add at least 2 files"
+    },
+    "split": {
+      "modeLabel": "Split mode",
+      "everyPage": "Every page",
+      "byRanges": "By ranges",
+      "everyN": "Every N pages",
+      "oddEven": "Odd / even",
+      "rangesLabel": "Page ranges",
+      "rangesPlaceholder": "e.g. 1-3,5,7-10",
+      "rangesHelp": "List pages and ranges separated by commas",
+      "rangesInvalid": "Invalid ranges format",
+      "chunkLabel": "Pages per chunk",
+      "chunkInvalid": "Enter a page count ≥ 1"
+    },
+    "rotate": {
+      "angleLabel": "Rotation angle",
+      "deg90": "90°",
+      "deg180": "180°",
+      "deg270": "270°",
+      "allPages": "Rotate all pages",
+      "selectPages": "Select pages",
+      "selectHint": "Click the pages you want to rotate",
+      "noPagesSelected": "Select at least one page"
+    },
+    "compress": {
+      "level": "Compression level",
+      "levels": {
+        "low": "Low",
+        "lowDesc": "Minimal quality loss",
+        "medium": "Medium",
+        "mediumDesc": "Recommended",
+        "high": "High",
+        "highDesc": "Noticeable quality loss",
+        "extreme": "Extreme",
+        "extremeDesc": "Web only"
+      },
+      "optimizeImages": "Recompress images",
+      "removeMetadata": "Remove metadata",
+      "grayscale": "Grayscale",
+      "compressed": "Compressed by {{percent}}%",
+      "sizeChange": "{{from}} → {{to}}",
+      "alreadyCompressed": "File is already compressed — kept as is"
+    },
+    "toJpg": {
+      "modeLabel": "Mode",
+      "eachPage": "Each page (ZIP)",
+      "singleLong": "Single long image",
+      "dpi": "Resolution (DPI)",
+      "quality": "Quality"
+    },
+    "fromJpg": {
+      "pageSize": "Page size",
+      "fitSize": "Fit to image size",
+      "orientation": "Orientation",
+      "orientations": {
+        "auto": "Auto",
+        "portrait": "Portrait",
+        "landscape": "Landscape"
+      },
+      "margin": "Margin (mm)",
+      "fitToPage": "Fit to page",
+      "moveUp": "Up",
+      "moveDown": "Down"
+    }
+  }
+}

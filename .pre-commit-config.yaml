@@ -1,0 +1,32 @@
+# Конфиг Python-фреймворка pre-commit для apps/api и CI.
+#
+# Git-хуками в этом репозитории управляет husky (см. .husky/), а ruff по .py
+# в pre-commit-хуке husky запускается через lint-staged. Этот файл — отдельный,
+# для ручного прогона и CI: `pre-commit run --all-files`.
+# Сам pre-commit глобально не ставится; при необходимости: `uv tool install pre-commit`.
+#
+# Связь husky <-> pre-commit описана в docs/conventions/git-workflow.md.
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-merge-conflict
+      - id: mixed-line-ending
+        args: [--fix=lf]
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.15.15
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+      - id: ruff-format
+
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v2.1.0
+    hooks:
+      - id: mypy
+        # Конфиг mypy (strict) — в apps/api/pyproject.toml.
+        files: ^apps/api/

@@ -1,0 +1,18 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "files",
+  "description": "Нативные диалоги файлов и доступ к файлам строго в Downloads/Temp/AppCache",
+  "windows": ["main"],
+  "permissions": [
+    "dialog:allow-open",
+    "dialog:allow-save",
+    {
+      "identifier": "fs:allow-read-file",
+      "allow": [{ "path": "$DOWNLOAD/**" }, { "path": "$TEMP/**" }, { "path": "$APPCACHE/**" }]
+    },
+    {
+      "identifier": "fs:allow-write-file",
+      "allow": [{ "path": "$DOWNLOAD/**" }, { "path": "$TEMP/**" }, { "path": "$APPCACHE/**" }]
+    }
+  ]
+}

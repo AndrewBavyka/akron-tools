@@ -1,0 +1,30 @@
+{
+  "welcome": "Tools for everyday work",
+  "subtitle": "Everything you need — inside the corporate perimeter, with no data leaving it.",
+  "searchPlaceholder": "Find a tool…",
+  "toolsCount_one": "{{count}} tool",
+  "toolsCount_other": "{{count}} tools",
+  "title": "Featured",
+  "nav": {
+    "back": "Back",
+    "forward": "Forward"
+  },
+  "featured": {
+    "kicker": {
+      "editor": "Editor's pick",
+      "start": "Get started"
+    }
+  },
+  "favorites": {
+    "title": "Our favourites",
+    "seeAll": "See all"
+  },
+  "newcomers": {
+    "title": "New this month"
+  },
+  "openTool": "Open",
+  "comingSoon": {
+    "title": "Tools are coming soon",
+    "description": "We are gradually adding utilities to every category."
+  }
+}

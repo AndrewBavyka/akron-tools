@@ -1,0 +1,116 @@
+/**
+ * Liquid Glass
+ *
+ *
+ * Подключается ПОСЛЕ `@heroui/styles` (см. globals.css).
+ */
+
+@utility liquid-glass {
+  background: color-mix(in oklab, var(--color-background) 60%, transparent);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  box-shadow:
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.18),
+    inset 0 1px 0 0 rgb(255 255 255 / 0.25),
+    inset 0 -1px 0 0 rgb(0 0 0 / 0.08);
+
+  @variant dark {
+    background: color-mix(in oklab, var(--color-background) 50%, transparent);
+    box-shadow:
+      inset 0 0 0 0.5px rgb(255 255 255 / 0.1),
+      inset 0 1px 0 0 rgb(255 255 255 / 0.12),
+      inset 0 -1px 0 0 rgb(0 0 0 / 0.3);
+  }
+}
+
+@utility liquid-glass-strong {
+  background: color-mix(in oklab, var(--color-background) 75%, transparent);
+  backdrop-filter: blur(32px) saturate(200%);
+  -webkit-backdrop-filter: blur(32px) saturate(200%);
+  box-shadow:
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.22),
+    inset 0 1px 0 0 rgb(255 255 255 / 0.3),
+    inset 0 -1px 0 0 rgb(0 0 0 / 0.1);
+
+  @variant dark {
+    background: color-mix(in oklab, var(--color-background) 65%, transparent);
+    box-shadow:
+      inset 0 0 0 0.5px rgb(255 255 255 / 0.12),
+      inset 0 1px 0 0 rgb(255 255 255 / 0.14),
+      inset 0 -1px 0 0 rgb(0 0 0 / 0.35);
+  }
+}
+
+/**
+ * Стекло сайдбара БЕЗ фоновой заливки: только blur фонового градиента + грани (specular
+ * edge / верхний highlight / нижняя тень). `background: none` — сквозь панель видно
+ * размытый `app-surface`-градиент, как настоящее стекло.
+ */
+@utility sidebar-glass {
+  background: none;
+  backdrop-filter: blur(32px) saturate(200%);
+  -webkit-backdrop-filter: blur(32px) saturate(200%);
+  box-shadow:
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.22),
+    inset 0 1px 0 0 rgb(255 255 255 / 0.3),
+    inset 0 -1px 0 0 rgb(0 0 0 / 0.1);
+
+  @variant dark {
+    box-shadow:
+      inset 0 0 0 0.5px rgb(255 255 255 / 0.12),
+      inset 0 1px 0 0 rgb(255 255 255 / 0.14),
+      inset 0 -1px 0 0 rgb(0 0 0 / 0.35);
+  }
+}
+
+/**
+ * Стеклянный значок инструмента: liquid-glass, тонированный цветом категории (`--cat-color`).
+ * Статичный (без параллакса): мягкий highlight сверху и слева + лёгкая тень снизу,
+ * грани неброские — как app-иконки в macOS. Радиус задаётся снаружи (rounded-medium).
+ *
+ * Внешний box-shadow в цвете категории даёт лёгкий «отсвет» на фон (bloom) — чуть-чуть,
+ * чтобы значок проецировал свой цвет на подложку, но не доминировал.
+ */
+@utility category-glass {
+  background-color: color-mix(in oklab, var(--cat-color) 18%, transparent);
+  backdrop-filter: blur(8px) saturate(150%);
+  -webkit-backdrop-filter: blur(8px) saturate(150%);
+  box-shadow:
+    0 1px 10px -3px color-mix(in oklab, var(--cat-color) 28%, transparent),
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.12),
+    inset 0 1px 0.5px 0 rgb(255 255 255 / 0.3),
+    inset 1px 0 0.5px 0 rgb(255 255 255 / 0.18),
+    inset 0 -1.5px 1px 0 rgb(0 0 0 / 0.08);
+
+  @variant dark {
+    background-color: color-mix(in oklab, var(--cat-color) 26%, transparent);
+    box-shadow:
+      0 1px 12px -3px color-mix(in oklab, var(--cat-color) 38%, transparent),
+      inset 0 0 0 0.5px rgb(255 255 255 / 0.1),
+      inset 0 1px 0.5px 0 rgb(255 255 255 / 0.16),
+      inset 1px 0 0.5px 0 rgb(255 255 255 / 0.1),
+      inset 0 -1.5px 1px 0 rgb(0 0 0 / 0.25);
+  }
+}
+
+/* Reduced motion — не «выключаем», а отключаем трансформы/переходы (контент остаётся). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .motion-transform {
+    transform: none !important;
+  }
+
+  /* View Transitions API — без анимаций кадров. */
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

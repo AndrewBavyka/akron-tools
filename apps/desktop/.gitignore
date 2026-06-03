@@ -1,0 +1,5 @@
+# Rust build output
+src-tauri/target/
+
+# Tauri generated (схемы, мобильные проекты) — регенерируются при сборке
+src-tauri/gen/

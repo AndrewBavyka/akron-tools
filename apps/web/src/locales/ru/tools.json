@@ -1,0 +1,134 @@
+{
+  "beta": "Бета",
+  "breadcrumbHome": "Главная",
+  "back": "Назад",
+  "relatedTools": "Похожие инструменты",
+  "searchResults": "Результаты поиска",
+  "nothingFound": "Ничего не найдено по запросу «{{query}}»",
+  "openPalette": "Поиск (Cmd+K)",
+  "dropzone": {
+    "prompt": "Перетащите файл сюда или нажмите, чтобы выбрать",
+    "dropHere": "Отпустите, чтобы загрузить",
+    "hint": "До {{size}} МБ. Типы: {{types}}",
+    "anyType": "любые",
+    "inputLabel": "Выбрать файл",
+    "uploading": "Загрузка",
+    "remove": "Удалить файл",
+    "errors": {
+      "tooMany": "Можно выбрать не больше {{count}} файлов",
+      "badType": "Недопустимый тип файла. Разрешены: {{types}}",
+      "tooLarge": "Файл больше {{size}} МБ"
+    }
+  },
+  "progress": {
+    "running": "Обработка…",
+    "cancel": "Отменить"
+  },
+  "actions": {
+    "run": "Выполнить",
+    "clear": "Очистить",
+    "add": "Добавить файлы"
+  },
+  "files": {
+    "count_one": "{{count}} файл",
+    "count_few": "{{count}} файла",
+    "count_many": "{{count}} файлов",
+    "count_other": "{{count}} файла"
+  },
+  "preview": {
+    "firstPage": "Превью первой страницы",
+    "unavailable": "Превью недоступно"
+  },
+  "result": {
+    "title": "Готово",
+    "download": "Скачать",
+    "reset": "Сбросить"
+  },
+  "errorBoundary": {
+    "title": "Ошибка инструмента",
+    "description": "Что-то пошло не так при работе инструмента. Попробуйте ещё раз.",
+    "retry": "Повторить"
+  },
+  "comingSoon": {
+    "title": "Скоро будет доступно",
+    "description": "Этот инструмент в разработке — логику добавим в одном из ближайших обновлений."
+  },
+  "palette": {
+    "title": "Поиск инструментов",
+    "placeholder": "Найти инструмент…",
+    "results": "Найденные инструменты",
+    "empty": "Ничего не найдено"
+  },
+  "pdf": {
+    "merge": {
+      "keepBookmarks": "Сохранить закладки",
+      "order": "Порядок файлов (перетащите для изменения)",
+      "moveUp": "Выше",
+      "moveDown": "Ниже",
+      "needTwo": "Добавьте минимум 2 файла"
+    },
+    "split": {
+      "modeLabel": "Режим разделения",
+      "everyPage": "Каждая страница",
+      "byRanges": "По диапазонам",
+      "everyN": "По N страниц",
+      "oddEven": "Чётные / нечётные",
+      "rangesLabel": "Диапазоны страниц",
+      "rangesPlaceholder": "напр. 1-3,5,7-10",
+      "rangesHelp": "Укажите страницы и диапазоны через запятую",
+      "rangesInvalid": "Неверный формат диапазонов",
+      "chunkLabel": "Страниц в части",
+      "chunkInvalid": "Укажите число страниц ≥ 1"
+    },
+    "rotate": {
+      "angleLabel": "Угол поворота",
+      "deg90": "90°",
+      "deg180": "180°",
+      "deg270": "270°",
+      "allPages": "Повернуть все страницы",
+      "selectPages": "Выбрать страницы",
+      "selectHint": "Кликните по страницам, которые нужно повернуть",
+      "noPagesSelected": "Выберите хотя бы одну страницу"
+    },
+    "compress": {
+      "level": "Уровень сжатия",
+      "levels": {
+        "low": "Низкий",
+        "lowDesc": "Минимальная потеря качества",
+        "medium": "Средний",
+        "mediumDesc": "Рекомендуемый",
+        "high": "Высокий",
+        "highDesc": "Заметная потеря качества",
+        "extreme": "Экстремальный",
+        "extremeDesc": "Только для веба"
+      },
+      "optimizeImages": "Пережать изображения",
+      "removeMetadata": "Удалить метаданные",
+      "grayscale": "В чёрно-белый",
+      "compressed": "Сжато на {{percent}}%",
+      "sizeChange": "{{from}} → {{to}}",
+      "alreadyCompressed": "Файл уже сжат — оставили без изменений"
+    },
+    "toJpg": {
+      "modeLabel": "Режим",
+      "eachPage": "Каждая страница (ZIP)",
+      "singleLong": "Одно длинное изображение",
+      "dpi": "Разрешение (DPI)",
+      "quality": "Качество"
+    },
+    "fromJpg": {
+      "pageSize": "Размер страницы",
+      "fitSize": "По размеру изображения",
+      "orientation": "Ориентация",
+      "orientations": {
+        "auto": "Авто",
+        "portrait": "Книжная",
+        "landscape": "Альбомная"
+      },
+      "margin": "Поля (мм)",
+      "fitToPage": "Подгонять под страницу",
+      "moveUp": "Выше",
+      "moveDown": "Ниже"
+    }
+  }
+}

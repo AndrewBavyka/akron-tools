@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru" class="light" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Browsery Tools</title>
+    <script>
+      // Анти-FOUC: применяем сохранённую/системную тему до загрузки React.
+      // Должно совпадать с логикой src/lib/theme.ts.
+      (function () {
+        try {
+          var stored = localStorage.getItem('bt.theme');
+          var isDark =
+            stored === 'dark' ||
+            (stored !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var theme = isDark ? 'dark' : 'light';
+          var el = document.documentElement;
+          el.classList.remove('light', 'dark');
+          el.classList.add(theme);
+          el.setAttribute('data-theme', theme);
+        } catch (_) {
+          /* localStorage недоступен — остаёмся на светлой теме по умолчанию */
+        }
+      })();
+    </script>
+  </head>
+  <body class="bg-background text-foreground">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+# Зависимости и сборки
+node_modules
+**/dist
+**/build
+**/target
+**/.next
+**/.turbo
+
+# Python-окружения и кэши
+**/.venv
+**/__pycache__
+**/.mypy_cache
+**/.ruff_cache
+**/.pytest_cache
+
+**/coverage
+*.log
+
+package-lock.json
+**/uv.lock
+
+.husky/_
+
+tasks/
+
+.claude/
+.mcp.json
+
+**/gen/

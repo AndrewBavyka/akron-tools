@@ -233,6 +233,11 @@ def build_registry(manifests: list[dict[str, Any]], **opts: Any) -> dict[str, An
         # API-only инструменты (без subdomain/url) в реестр портала не попадают.
         if url is None:
             continue
+        # urlParams — query-параметры запуска инструмента (напр. drawio ?lang=ru).
+        url_params = manifest.get("urlParams") or {}
+        if url_params:
+            query = "&".join(f"{k}={v}" for k, v in url_params.items())
+            url = f"{url}?{query}"
         entry: dict[str, Any] = {
             "type": "embedded",
             "slug": manifest["slug"],

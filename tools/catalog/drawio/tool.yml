@@ -16,6 +16,8 @@ icon: Network
 tags: [diagram, uml, erd, network, bpmn, flowchart, диаграмма, схема, архитектура]
 openMode: iframe
 addedAt: '2026-06-07'
+# Язык интерфейса drawio задаётся query-параметром при открытии.
+urlParams: { lang: ru }
 
 docker:
   image: jgraph/drawio:latest

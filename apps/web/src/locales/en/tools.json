@@ -62,6 +62,7 @@
     "back": "Back",
     "fullscreen": "Fullscreen",
     "openExternal": "New tab",
+    "openExternalHint": "Open in a separate tab if you need a folder picker when saving files",
     "tabsLabel": "Tool sections",
     "about": "About",
     "reviews": "Reviews"

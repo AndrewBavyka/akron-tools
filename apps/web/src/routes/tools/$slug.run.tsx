@@ -1,6 +1,6 @@
 import { isEmbeddedTool } from '@browserytools/tools-registry';
 import { pickLocalized } from '@browserytools/ui';
-import { Button, Spinner } from '@heroui/react';
+import { Button, Spinner, Tooltip } from '@heroui/react';
 import { useNavigate, useParams, useRouter } from '@tanstack/react-router';
 import { ArrowLeft, Expand, ExternalLink } from 'lucide-react';
 import { useEffect, useRef } from 'react';
@@ -62,10 +62,15 @@ export function ToolRunPage() {
             <Expand size={16} aria-hidden={true} />
             {t('detail.fullscreen')}
           </Button>
-          <Button variant="ghost" size="sm" onPress={() => openExternal(manifest.url, true)}>
-            <ExternalLink size={16} aria-hidden={true} />
-            {t('detail.openExternal')}
-          </Button>
+          <Tooltip>
+            <Tooltip.Trigger>
+              <Button variant="ghost" size="sm" onPress={() => openExternal(manifest.url, true)}>
+                <ExternalLink size={16} aria-hidden={true} />
+                {t('detail.openExternal')}
+              </Button>
+            </Tooltip.Trigger>
+            <Tooltip.Content>{t('detail.openExternalHint')}</Tooltip.Content>
+          </Tooltip>
         </div>
       </div>
       <div
@@ -76,7 +81,7 @@ export function ToolRunPage() {
           src={manifest.url}
           title={title}
           className="h-full w-full"
-          sandbox="allow-scripts allow-forms allow-popups allow-same-origin allow-downloads"
+          allow="clipboard-read; clipboard-write; downloads"
         />
       </div>
     </div>

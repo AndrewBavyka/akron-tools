@@ -1,0 +1,49 @@
+# Корневой compose: Traefik (reverse proxy по subdomain) + инфраструктура.
+#
+#   docker compose up -d                       # traefik + PG/Redis/MinIO
+#   docker compose -f docker-compose.yml -f docker-compose.tools.yml up -d   # + drop-in tools
+#
+# docker-compose.tools.yml — АВТОГЕНЕРИРУЕТСЯ (tools/scripts/generate.py из
+# tools/installed.yml + tools/catalog), в git не коммитится.
+#
+# Drop-in инструменты роутятся по subdomain: <EMBEDDED_PREFIX><subdomain>.<BASE_DOMAIN>
+# (dev: tools-pdf.localhost, prod: tools-pdf.akron-holding.ru).
+#
+# portal (apps/web) и api (apps/api) пока работают на хосте через `just dev-*` —
+# их контейнеризация и роутинг за Traefik появятся при переезде в прод (Phase 8).
+name: akron-tools
+
+services:
+  traefik:
+    image: traefik:v3.3
+    container_name: at-traefik
+    command:
+      - --providers.docker=true
+      - --providers.docker.exposedbydefault=false
+      - --providers.docker.network=akron-tools-edge
+      - --entrypoints.web.address=:80
+      - --entrypoints.websecure.address=:443
+      # Динамическая конфигурация (TLS в проде) — из примонтированного файла.
+      - --providers.file.directory=/etc/traefik/dynamic
+      - --providers.file.watch=true
+    ports:
+      - '${TRAEFIK_HTTP_PORT:-80}:80'
+      - '${TRAEFIK_HTTPS_PORT:-443}:443'
+      - '127.0.0.1:${TRAEFIK_DASHBOARD_PORT:-8090}:8080'
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./infra/traefik/dynamic:/etc/traefik/dynamic:ro
+      - ./infra/traefik/certs:/certs:ro
+    networks:
+      - edge
+    restart: unless-stopped
+
+  # Инфраструктура (PostgreSQL, Redis, MinIO) — определена в infra/compose.
+  # Подключаем её сюда через extends-механику include.
+
+include:
+  - path: infra/compose/docker-compose.yml
+
+networks:
+  edge:
+    name: akron-tools-edge

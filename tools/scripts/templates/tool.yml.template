@@ -1,0 +1,37 @@
+# Шаблон манифеста drop-in инструмента.
+# Скопировать в tools/catalog/<slug>/tool.yml (см. `just tool-new <slug>`).
+#
+# slug       — уникальный идентификатор (kebab-case), совпадает с именем папки.
+# version    — версия upstream-образа (для отслеживания обновлений).
+# category   — категория портала (documents/images/design/data/text/utilities/...).
+# subdomain  — поддомен; итоговый хост = <EMBEDDED_PREFIX><subdomain>.<BASE_DOMAIN>.
+#              Опустить для API-only инструментов (без UI, без роутинга Traefik).
+# openMode   — как портал открывает инструмент: navigate | newtab | iframe.
+
+slug: example-tool
+version: "1.0.0"
+category: documents
+subdomain: example
+
+names:
+  ru: "Пример инструмента"
+  en: "Example Tool"
+descriptions:
+  ru: "Короткое описание для карточки"
+  en: "Short card description"
+icon: FileText
+tags: [example, demo]
+openMode: navigate
+
+docker:
+  image: example/image:1.0.0
+  port: 8080
+  env:
+    SOME_SETTING: "value"
+  volumes:
+    - { name: data, path: /data }
+
+# subTools — опционально: операции внутри embedded-приложения для поиска в портале.
+# Поиск по subTool ведёт на <host><path>.
+subTools:
+  - { slug: example-op, path: /op, names: { ru: "Операция", en: "Operation" } }

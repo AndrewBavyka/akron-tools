@@ -1,4 +1,10 @@
+from pathlib import Path
+
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+# Корень репозитория: config.py лежит в apps/api/src/api/ → пять уровней вверх.
+_REPO_ROOT = Path(__file__).resolve().parents[4]
+_DEFAULT_REGISTRY_PATH = str(_REPO_ROOT / "tools" / "registry.json")
 
 
 class Settings(BaseSettings):
@@ -24,6 +30,10 @@ class Settings(BaseSettings):
 
     max_upload_size_mb: int = 100
     file_ttl_hours: int = 2
+
+    # Реестр drop-in инструментов: JSON, который генерит tools/scripts/generate.py.
+    # Дефолт — файл в репозитории (dev); в контейнере монтируется/переопределяется env.
+    registry_path: str = _DEFAULT_REGISTRY_PATH
 
     cors_origins: list[str] = ["http://localhost:5173"]
 

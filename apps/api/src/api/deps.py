@@ -10,6 +10,7 @@ from .db.models import User
 from .db.session import SessionLocal, get_db
 from .services.analytics import AnalyticsService, PostgresEventSink
 from .services.errors import ErrorLogService
+from .services.registry import RegistryService
 from .storage.base import FileStorage
 
 __all__ = [
@@ -18,6 +19,7 @@ __all__ = [
     "get_db",
     "get_error_log_service",
     "get_redis",
+    "get_registry_service",
     "get_session_factory",
     "get_settings",
     "get_storage",
@@ -56,6 +58,11 @@ def get_redis(request: Request) -> aioredis.Redis:
 def get_storage(request: Request) -> FileStorage:
     """Хранилище создаётся в lifespan; в тестах подменяется на InMemoryStorage."""
     return cast(FileStorage, request.app.state.storage)
+
+
+def get_registry_service(request: Request) -> RegistryService:
+    """Реестр drop-in инструментов; синглтон создаётся в lifespan (кэш в памяти)."""
+    return cast(RegistryService, request.app.state.registry)
 
 
 _STUB_USER_ID = UUID("00000000-0000-0000-0000-000000000001")

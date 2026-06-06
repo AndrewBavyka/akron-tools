@@ -1,0 +1,11 @@
+# Список drop-in инструментов, включённых в этом deployment.
+#
+# Управляется через just-команды:
+#   just tool-install <slug>   — добавить (slug из tools/catalog/<slug>/tool.yml) + apply
+#   just tool-remove  <slug>   — убрать + остановить контейнер + apply
+#   just tool-status           — показать включённые
+#   just tool-catalog          — показать доступные в каталоге
+#
+# Пустой список = ни одного embedded-инструмента (это решение разработчика —
+# что именно включать). Заполняется явно, не автоматически.
+tools: []

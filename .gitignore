@@ -46,6 +46,14 @@ npm-debug.log*
 infra/compose/data/
 *.local
 
+# Drop-in инструменты: автогенерируемые артефакты (tools/scripts/generate.py)
+docker-compose.tools.yml
+tools/registry.json
+
+# TLS приватные ключи (сертификаты-цепочки .pem можно, ключи — нет)
+infra/traefik/certs/*-key.pem
+infra/traefik/certs/*.key
+
 # OS / editor
 .DS_Store
 Thumbs.db

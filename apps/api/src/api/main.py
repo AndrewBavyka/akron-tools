@@ -16,8 +16,9 @@ from .middleware.error_capture import ErrorCaptureMiddleware
 from .middleware.logging import AccessLogMiddleware
 from .middleware.request_id import RequestIdMiddleware
 from .rate_limit import limiter
-from .routers import admin, analytics, health
+from .routers import admin, analytics, health, registry
 from .routers.auth import router as auth_router
+from .services.registry import RegistryService
 from .storage.minio import MinioStorage
 
 logger = get_logger("api.lifespan")
@@ -36,6 +37,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         # На старте сервисы могут быть недоступны (dev без docker-compose) — не падаем.
         logger.warning("minio.bucket_init_failed", error=str(exc))
     app.state.storage = storage
+    app.state.registry = RegistryService(settings.registry_path)
     yield
     await app.state.redis.aclose()
     await engine.dispose()
@@ -82,5 +84,6 @@ app.include_router(health.router)
 app.include_router(auth_router)
 app.include_router(analytics.router)
 app.include_router(admin.router)
+app.include_router(registry.router)
 
 Instrumentator().instrument(app).expose(app)

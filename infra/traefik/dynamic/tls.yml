@@ -1,0 +1,16 @@
+# Динамическая TLS-конфигурация Traefik.
+#
+# DEV: TLS не используется (HTTP + .localhost), этот файл не задействован.
+# PROD: положить корпоративный wildcard-сертификат в infra/traefik/certs/ и
+#       раскомментировать блок ниже (пути совпадают с TLS_CERT_PATH/TLS_KEY_PATH
+#       из .env, смонтированы как /certs внутри контейнера Traefik).
+
+# tls:
+#   certificates:
+#     - certFile: /certs/akron-holding.pem
+#       keyFile: /certs/akron-holding-key.pem
+#   stores:
+#     default:
+#       defaultCertificate:
+#         certFile: /certs/akron-holding.pem
+#         keyFile: /certs/akron-holding-key.pem

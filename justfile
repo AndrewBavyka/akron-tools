@@ -41,6 +41,45 @@ nuke:
 logs service="":
     cd infra/compose && docker compose logs -f {{ service }}
 
+# === Drop-in инструменты (Stirling-PDF и др. за Traefik) ===
+# Каталог: tools/catalog/<slug>/tool.yml. Включённые: tools/installed.yml.
+# Генератор: tools/scripts/generate.py → docker-compose.tools.yml + tools/registry.json.
+
+# Регенерировать compose+registry, поднять инструменты за Traefik, перечитать реестр в API
+apply:
+    uv run --project apps/api python tools/scripts/generate.py
+    docker compose -f docker-compose.yml -f docker-compose.tools.yml up -d --remove-orphans
+    @echo "→ перечитываю реестр в API (если запущен)…"
+    -curl -fsS -X POST http://localhost:8000/internal/registry/reload && echo "" || echo "  (API не запущен — пропущено; реестр подхватится при старте)"
+
+# Установить инструмент из каталога и применить
+tool-install slug:
+    uv run --project apps/api python tools/scripts/installed.py add {{ slug }}
+    just apply
+
+# Убрать инструмент: остановить контейнер, убрать из installed.yml, применить
+tool-remove slug:
+    -docker compose -f docker-compose.yml -f docker-compose.tools.yml rm -sf {{ slug }}
+    uv run --project apps/api python tools/scripts/installed.py remove {{ slug }}
+    just apply
+
+# Показать включённые инструменты
+tool-status:
+    @echo "Включённые (tools/installed.yml):"
+    @uv run --project apps/api python tools/scripts/installed.py list | sed 's/^/  • /' || true
+
+# Показать доступные в каталоге
+tool-catalog:
+    @echo "Доступные (tools/catalog/):"
+    @uv run --project apps/api python tools/scripts/installed.py catalog | sed 's/^/  • /' || true
+
+# Скелет нового инструмента в каталоге из шаблона
+tool-new slug:
+    @test ! -d "tools/catalog/{{ slug }}" || (echo "✗ tools/catalog/{{ slug }} уже существует" && exit 1)
+    mkdir -p "tools/catalog/{{ slug }}"
+    sed 's/example-tool/{{ slug }}/' tools/scripts/templates/tool.yml.template > "tools/catalog/{{ slug }}/tool.yml"
+    @echo "✓ создан tools/catalog/{{ slug }}/tool.yml — отредактируй его, затем: just tool-install {{ slug }}"
+
 # === Development ===
 
 # Полный dev: инфра + api + worker + web

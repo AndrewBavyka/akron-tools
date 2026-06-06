@@ -1,8 +1,4 @@
-import {
-  getToolsByCategory,
-  type ToolCategory,
-  type ToolManifest,
-} from '@browserytools/tools-registry';
+import type { ToolCategory, ToolManifest } from '@browserytools/tools-registry';
 import { Button, Typography } from '@heroui/react';
 import { ChevronLeft } from 'lucide-react';
 import type { ReactNode } from 'react';
@@ -23,6 +19,11 @@ interface ToolLayoutProps {
   linkComponent: ToolLinkComponent;
   /** Резолвер цвета категории (карта живёт в apps/web). */
   getCategoryColor: (category: ToolCategory) => string;
+  /**
+   * Похожие инструменты (той же категории, без текущего). Передаются из портала —
+   * UI-kit не обращается к реестру напрямую (реестр грузится в рантайме).
+   */
+  relatedTools?: ToolManifest[];
   /** Обработчик «назад». По умолчанию — `window.history.back()`. */
   onBack?: () => void;
 }
@@ -40,10 +41,11 @@ export function ToolLayout({
   sidebar,
   linkComponent: Link,
   getCategoryColor,
+  relatedTools = [],
   onBack,
 }: ToolLayoutProps) {
   const { t, i18n } = useTranslation(['tools', 'navigation']);
-  const related = getToolsByCategory(manifest.category).filter((m) => m.slug !== manifest.slug);
+  const related = relatedTools.filter((m) => m.slug !== manifest.slug);
   const categoryName = (category: ToolCategory): string => t(`navigation:categories.${category}`);
 
   const goBack = (): void => {

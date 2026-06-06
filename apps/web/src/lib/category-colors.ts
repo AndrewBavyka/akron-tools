@@ -29,6 +29,7 @@ export const CATEGORY_META: Record<ToolCategory, CategoryMeta> = {
   math: { color: '#059669', icon: 'Calculator' },
   productivity: { color: '#0891B2', icon: 'ListChecks' },
   ai: { color: '#7C3AED', icon: 'Sparkles' },
+  utilities: { color: '#0891B2', icon: 'Wrench' },
 };
 
 /** Цвет категории (HEX). */

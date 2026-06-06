@@ -1,10 +1,4 @@
-import {
-  getAllTools,
-  getFavoriteTools,
-  getFeaturedTools,
-  getRecentTools,
-  type ToolManifest,
-} from '@browserytools/tools-registry';
+import { type ToolManifest } from '@browserytools/tools-registry';
 import {
   FeaturedCard,
   NewcomerCard,
@@ -21,6 +15,7 @@ import { useTranslation } from 'react-i18next';
 import { AppLink } from '@/components/AppLink';
 import { analytics } from '@/lib/analytics';
 import { getCategoryColor } from '@/lib/category-colors';
+import { useFavorites, useFeatured, useRecent, useTools } from '@/providers/RegistryProvider';
 
 /** Стили двух Featured-карточек (градиент + тон текста + ключ киккера). */
 const FEATURED_STYLES = [
@@ -39,9 +34,9 @@ const FEATURED_STYLES = [
 ] as const;
 
 /** Добавляет инструменты из общего списка, чтобы добить секцию до `size` без дублей. */
-function backfill(primary: ToolManifest[], size: number): ToolManifest[] {
+function backfill(primary: ToolManifest[], allTools: ToolManifest[], size: number): ToolManifest[] {
   const seen = new Set(primary.map((t) => t.slug));
-  const rest = getAllTools().filter((t) => !seen.has(t.slug));
+  const rest = allTools.filter((t) => !seen.has(t.slug));
   return [...primary, ...rest].slice(0, size);
 }
 
@@ -49,9 +44,14 @@ export function HomePage() {
   const { t, i18n } = useTranslation(['home', 'navigation', 'common']);
   const lng = i18n.language;
 
-  const featured = useMemo(() => backfill(getFeaturedTools(), 2), []);
-  const favorites = useMemo(() => backfill(getFavoriteTools(), 6), []);
-  const newcomers = useMemo(() => backfill(getRecentTools(30), 4), []);
+  const allTools = useTools();
+  const featuredTools = useFeatured();
+  const favoriteTools = useFavorites();
+  const recentTools = useRecent(30);
+
+  const featured = useMemo(() => backfill(featuredTools, allTools, 2), [featuredTools, allTools]);
+  const favorites = useMemo(() => backfill(favoriteTools, allTools, 6), [favoriteTools, allTools]);
+  const newcomers = useMemo(() => backfill(recentTools, allTools, 4), [recentTools, allTools]);
 
   const categoryLabel = (tool: ToolManifest): string => t(`navigation:categories.${tool.category}`);
 

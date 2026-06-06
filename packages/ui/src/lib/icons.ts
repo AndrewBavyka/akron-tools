@@ -20,6 +20,7 @@ import {
   SplitSquareVertical,
   Type,
   Video,
+  Wrench,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -53,6 +54,7 @@ const ICONS: Record<string, LucideIcon> = {
   Code,
   Palette,
   Sparkles,
+  Wrench,
 };
 
 /** Возвращает иконку по имени; неизвестное имя → дефолтная иконка файла. */

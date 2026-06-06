@@ -1,4 +1,3 @@
-import { getCategoriesWithCounts, getFavoriteTools } from '@browserytools/tools-registry';
 import { resolveIcon } from '@browserytools/ui';
 import { Header, Kbd, Label, ListBox, Separator } from '@heroui/react';
 import { useNavigate, useRouterState } from '@tanstack/react-router';
@@ -8,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 
 import { analytics } from '@/lib/analytics';
 import { CATEGORY_META } from '@/lib/category-colors';
+import { useCategories, useFavorites } from '@/providers/RegistryProvider';
 
 import { UserMenu } from './UserMenu';
 
@@ -33,8 +33,8 @@ export function Sidebar({ onOpenPalette }: SidebarProps) {
   const { t } = useTranslation(['navigation', 'common']);
   const navigate = useNavigate();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const categories = getCategoriesWithCounts();
-  const favoritesCount = getFavoriteTools().length;
+  const categories = useCategories();
+  const favoritesCount = useFavorites().length;
 
   const handleAction = (key: Key): void => {
     const k = String(key);

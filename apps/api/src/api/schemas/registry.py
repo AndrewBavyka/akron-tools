@@ -34,8 +34,14 @@ class EmbeddedTool(RegistryModel):
     category: str = "utilities"
     names: LocalizedString = {}
     descriptions: LocalizedString = {}
+    long_descriptions: LocalizedString | None = None
     icon: str = "FileText"
     tags: list[str] = []
+    beta: bool | None = None
+    hidden: bool | None = None
+    is_featured: bool | None = None
+    is_favorite: bool | None = None
+    added_at: str | None = None
     sub_tools: list[SubTool] = []
 
 

@@ -199,6 +199,17 @@ def build_registry(manifests: list[dict[str, Any]], **opts: Any) -> dict[str, An
             "icon": manifest.get("icon", "FileText"),
             "tags": manifest.get("tags", []),
         }
+        # Опциональные метаданные витрин главной — пробрасываем только если заданы.
+        for key in (
+            "longDescriptions",
+            "beta",
+            "hidden",
+            "isFeatured",
+            "isFavorite",
+            "addedAt",
+        ):
+            if key in manifest and manifest[key] is not None:
+                entry[key] = manifest[key]
         sub_tools = manifest.get("subTools")
         if sub_tools:
             entry["subTools"] = [

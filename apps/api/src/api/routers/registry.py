@@ -7,22 +7,26 @@
 пользователя. В проде закрывается на уровне reverse proxy (не публикуется наружу).
 """
 
-from typing import Annotated
+from typing import Annotated, Any
 
 from fastapi import APIRouter, Depends
+from fastapi.responses import JSONResponse
 
 from ..deps import get_registry_service
-from ..schemas.registry import RegistryResponse, ReloadResponse
+from ..schemas.registry import ReloadResponse
 from ..services.registry import RegistryService
 
 router = APIRouter(tags=["registry"])
 
 
-@router.get("/api/v1/registry", response_model=RegistryResponse, response_model_by_alias=True)
+@router.get("/api/v1/registry")
 async def get_registry(
     service: Annotated[RegistryService, Depends(get_registry_service)],
-) -> RegistryResponse:
-    return service.get()
+) -> JSONResponse:
+    # by_alias → camelCase для портала; exclude_none → не сериализуем незаданные опции
+    # (beta/isFeatured/addedAt и т.п.), чтобы JSON совпадал с TS-типами (optional, не null).
+    payload: dict[str, Any] = service.get().model_dump(by_alias=True, exclude_none=True)
+    return JSONResponse(content=payload)
 
 
 @router.post("/internal/registry/reload", response_model=ReloadResponse)

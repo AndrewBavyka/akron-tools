@@ -1,5 +1,10 @@
+import {
+  getAllTools,
+  searchTools,
+  type SubTool,
+  type ToolManifest,
+} from '@browserytools/tools-registry';
 import { Label, ListBox, Modal, SearchField, Typography } from '@heroui/react';
-import { searchTools, getAllTools, type ToolManifest } from '@browserytools/tools-registry';
 import type { Key } from 'react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -10,8 +15,21 @@ import { pickLocalized } from '../../lib/locale';
 export interface CommandPaletteProps {
   isOpen: boolean;
   onOpenChange: (isOpen: boolean) => void;
-  /** Вызывается при выборе инструмента (например, навигация на /tools/{slug}). */
-  onSelect: (slug: string) => void;
+  /** Реестр инструментов (из RegistryProvider в apps/web). */
+  tools: ToolManifest[];
+  /**
+   * Выбор результата. Для попадания по subTool embedded-приложения передаётся и subTool —
+   * портал решает, как открыть (например, перейти на `${tool.url}${subTool.path}`).
+   */
+  onSelect: (tool: ToolManifest, subTool?: SubTool) => void;
+}
+
+interface Row {
+  key: string;
+  tool: ToolManifest;
+  subTool?: SubTool;
+  name: string;
+  description: string;
 }
 
 /**
@@ -19,8 +37,9 @@ export interface CommandPaletteProps {
  * (клавиатурная навигация — из React Aria). Никаких сторонних command-palette либ.
  * Управление открытием — снаружи (контролируемый `isOpen`/`onOpenChange`).
  */
-export function CommandPalette({ isOpen, onOpenChange, onSelect }: CommandPaletteProps) {
+export function CommandPalette({ isOpen, onOpenChange, tools, onSelect }: CommandPaletteProps) {
   const { t, i18n } = useTranslation('tools');
+  const lng = i18n.language;
   const [query, setQuery] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -30,14 +49,37 @@ export function CommandPalette({ isOpen, onOpenChange, onSelect }: CommandPalett
     if (isOpen) inputRef.current?.focus();
   }, [isOpen]);
 
-  // Пустой запрос → показываем все инструменты, иначе — результаты поиска.
-  const results: ToolManifest[] = useMemo(
-    () => (query.trim() ? searchTools(query) : getAllTools()),
-    [query],
-  );
+  // Пустой запрос → все инструменты; иначе — результаты поиска (включая subTools).
+  const rows: Row[] = useMemo(() => {
+    if (!query.trim()) {
+      return getAllTools(tools).map((tool) => ({
+        key: tool.slug,
+        tool,
+        name: pickLocalized(tool.names, lng),
+        description: pickLocalized(tool.descriptions, lng),
+      }));
+    }
+    return searchTools(tools, query).map((r) =>
+      r.subTool
+        ? {
+            key: `${r.tool.slug}:${r.subTool.slug}`,
+            tool: r.tool,
+            subTool: r.subTool,
+            name: pickLocalized(r.subTool.names, lng),
+            description: pickLocalized(r.tool.names, lng),
+          }
+        : {
+            key: r.tool.slug,
+            tool: r.tool,
+            name: pickLocalized(r.tool.names, lng),
+            description: pickLocalized(r.tool.descriptions, lng),
+          },
+    );
+  }, [query, tools, lng]);
 
   const handleAction = (key: Key): void => {
-    onSelect(String(key));
+    const row = rows.find((r) => r.key === String(key));
+    if (row) onSelect(row.tool, row.subTool);
     onOpenChange(false);
     setQuery('');
   };
@@ -61,7 +103,7 @@ export function CommandPalette({ isOpen, onOpenChange, onSelect }: CommandPalett
               </SearchField.Group>
             </SearchField>
 
-            {results.length > 0 ? (
+            {rows.length > 0 ? (
               <ListBox
                 aria-label={t('palette.results')}
                 selectionMode="none"
@@ -69,16 +111,20 @@ export function CommandPalette({ isOpen, onOpenChange, onSelect }: CommandPalett
                 className="max-h-80 overflow-auto"
                 data-scrollbar="thin"
               >
-                {results.map((tool) => {
-                  const Icon = resolveIcon(tool.icon);
-                  const name = pickLocalized(tool.names, i18n.language);
+                {rows.map((row) => {
+                  const Icon = resolveIcon(row.tool.icon);
                   return (
-                    <ListBox.Item key={tool.slug} id={tool.slug} textValue={name} aria-label={name}>
+                    <ListBox.Item
+                      key={row.key}
+                      id={row.key}
+                      textValue={row.name}
+                      aria-label={row.name}
+                    >
                       <Icon className="size-4" aria-hidden={true} />
                       <div className="flex flex-col">
-                        <Label>{name}</Label>
+                        <Label>{row.name}</Label>
                         <Typography type="body-xs" color="muted">
-                          {pickLocalized(tool.descriptions, i18n.language)}
+                          {row.description}
                         </Typography>
                       </div>
                     </ListBox.Item>

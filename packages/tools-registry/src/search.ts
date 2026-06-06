@@ -1,19 +1,67 @@
 import Fuse from 'fuse.js';
 
 import { getAllTools } from './registry';
-import type { ToolManifest } from './types';
+import { isEmbeddedTool, type SubTool, type ToolManifest } from './types';
 
-// Fuzzy-поиск по названиям/описаниям/тегам на обоих языках.
-// Скрытые инструменты в поиск не попадают (getAllTools их отфильтровывает).
-const fuse = new Fuse(getAllTools(), {
-  keys: ['names.ru', 'names.en', 'descriptions.ru', 'descriptions.en', 'tags'],
-  threshold: 0.3,
-  includeScore: true,
-  ignoreLocation: true,
-});
+/**
+ * Результат поиска. Для попадания по subTool возвращаем родительский инструмент
+ * вместе с найденным subTool — портал ведёт на `${tool.url}${subTool.path}`.
+ */
+export interface SearchResult {
+  tool: ToolManifest;
+  subTool?: SubTool;
+}
 
-/** Поиск инструментов по строке запроса. Пустой запрос → пустой результат. */
-export const searchTools = (query: string): ToolManifest[] => {
+interface IndexEntry {
+  tool: ToolManifest;
+  subTool?: SubTool;
+  names: { ru: string; en: string };
+  descriptions: { ru: string; en: string };
+  tags: string[];
+}
+
+const FUSE_KEYS = ['names.ru', 'names.en', 'descriptions.ru', 'descriptions.en', 'tags'];
+
+/** Плоский индекс: сам инструмент + по записи на каждый его subTool. */
+const buildIndex = (tools: ToolManifest[]): IndexEntry[] => {
+  const entries: IndexEntry[] = [];
+  for (const tool of getAllTools(tools)) {
+    entries.push({
+      tool,
+      names: tool.names,
+      descriptions: tool.descriptions,
+      tags: tool.tags,
+    });
+    if (isEmbeddedTool(tool) && tool.subTools) {
+      for (const subTool of tool.subTools) {
+        entries.push({
+          tool,
+          subTool,
+          names: subTool.names,
+          descriptions: tool.descriptions,
+          tags: tool.tags,
+        });
+      }
+    }
+  }
+  return entries;
+};
+
+/**
+ * Fuzzy-поиск по названиям/описаниям/тегам (оба языка) + по subTool'ам embedded-приложений.
+ * Скрытые инструменты исключаются (getAllTools). Пустой запрос → пустой результат.
+ */
+export const searchTools = (tools: ToolManifest[], query: string): SearchResult[] => {
   if (!query.trim()) return [];
-  return fuse.search(query).map((r) => r.item);
+  const fuse = new Fuse(buildIndex(tools), {
+    keys: FUSE_KEYS,
+    threshold: 0.3,
+    includeScore: true,
+    ignoreLocation: true,
+  });
+  return fuse
+    .search(query)
+    .map((r) =>
+      r.item.subTool ? { tool: r.item.tool, subTool: r.item.subTool } : { tool: r.item.tool },
+    );
 };

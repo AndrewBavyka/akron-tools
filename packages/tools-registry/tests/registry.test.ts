@@ -1,62 +1,132 @@
 import { describe, expect, it } from 'vitest';
 
 import {
-  allManifests,
   getAllTools,
   getCategoriesWithCounts,
+  getFavoriteTools,
+  getFeaturedTools,
   getRecentTools,
   getToolBySlug,
   getToolsByCategory,
   searchTools,
 } from '../src/index';
+import {
+  isEmbeddedTool,
+  isInternalTool,
+  type EmbeddedTool,
+  type InternalTool,
+  type ToolManifest,
+} from '../src/types';
 
-// После перехода на drop-in архитектуру статический реестр пуст: инструменты
-// наполняются в рантайме из tools/installed.yml + catalog (Фаза 5/6). Здесь проверяем
-// инварианты registry-функций, не зависящие от наличия конкретных манифестов.
+const embedded: EmbeddedTool = {
+  type: 'embedded',
+  slug: 'stirling-pdf',
+  category: 'documents',
+  names: { ru: 'PDF инструменты', en: 'PDF Tools' },
+  descriptions: { ru: '60+ операций с PDF', en: '60+ PDF operations' },
+  icon: 'FileText',
+  tags: ['pdf', 'merge'],
+  url: 'http://tools-pdf.localhost',
+  openMode: 'navigate',
+  isFeatured: true,
+  isFavorite: true,
+  addedAt: '2026-06-03',
+  subTools: [
+    { slug: 'pdf-merge', path: '/merge', names: { ru: 'Объединить PDF', en: 'Merge PDF' } },
+  ],
+};
 
-describe('registry (пустой статический реестр)', () => {
-  it('allManifests пуст', () => {
-    expect(allManifests).toHaveLength(0);
+const internal: InternalTool = {
+  type: 'internal',
+  slug: 'calculator',
+  category: 'utilities',
+  names: { ru: 'Калькулятор', en: 'Calculator' },
+  descriptions: { ru: 'Считает', en: 'Calculates' },
+  icon: 'Calculator',
+  tags: ['math', 'калькулятор'],
+  addedAt: '2026-06-05',
+};
+
+const hidden: InternalTool = {
+  type: 'internal',
+  slug: 'secret',
+  category: 'dev',
+  names: { ru: 'Секрет', en: 'Secret' },
+  descriptions: { ru: '', en: '' },
+  icon: 'FileText',
+  tags: [],
+  hidden: true,
+};
+
+const TOOLS: ToolManifest[] = [embedded, internal, hidden];
+
+describe('type guards', () => {
+  it('различают embedded и internal', () => {
+    expect(isEmbeddedTool(embedded)).toBe(true);
+    expect(isEmbeddedTool(internal)).toBe(false);
+    expect(isInternalTool(internal)).toBe(true);
+    expect(isInternalTool(embedded)).toBe(false);
+  });
+});
+
+describe('registry-селекторы', () => {
+  it('getAllTools исключает скрытые', () => {
+    const visible = getAllTools(TOOLS);
+    expect(visible.map((t) => t.slug)).toEqual(['stirling-pdf', 'calculator']);
   });
 
-  it('getAllTools исключает скрытые и не падает на пустом реестре', () => {
-    const visible = getAllTools();
-    expect(visible.every((t) => !t.hidden)).toBe(true);
-    expect(visible.length).toBeLessThanOrEqual(allManifests.length);
+  it('getToolBySlug находит и скрытые', () => {
+    expect(getToolBySlug(TOOLS, 'stirling-pdf')?.names.ru).toBe('PDF инструменты');
+    expect(getToolBySlug(TOOLS, 'secret')?.slug).toBe('secret');
+    expect(getToolBySlug(TOOLS, 'nope')).toBeUndefined();
   });
 
-  it('getToolBySlug возвращает undefined для несуществующего slug', () => {
-    expect(getToolBySlug('does-not-exist')).toBeUndefined();
+  it('getToolsByCategory фильтрует видимые по категории', () => {
+    expect(getToolsByCategory(TOOLS, 'documents').map((t) => t.slug)).toEqual(['stirling-pdf']);
+    expect(getToolsByCategory(TOOLS, 'video')).toHaveLength(0);
   });
 
-  it('у всех манифестов уникальные slug', () => {
-    const slugs = allManifests.map((t) => t.slug);
-    expect(new Set(slugs).size).toBe(slugs.length);
+  it('getCategoriesWithCounts считает видимые', () => {
+    const counts = getCategoriesWithCounts(TOOLS);
+    expect(counts.find((c) => c.category === 'documents')?.count).toBe(1);
+    expect(counts.find((c) => c.category === 'utilities')?.count).toBe(1);
+    expect(counts.find((c) => c.category === 'dev')).toBeUndefined();
   });
 
-  it('getToolsByCategory на пустом реестре возвращает пусто', () => {
-    expect(getToolsByCategory('documents')).toHaveLength(0);
-    expect(getToolsByCategory('video')).toHaveLength(0);
+  it('getFeaturedTools / getFavoriteTools', () => {
+    expect(getFeaturedTools(TOOLS).map((t) => t.slug)).toEqual(['stirling-pdf']);
+    expect(getFavoriteTools(TOOLS).map((t) => t.slug)).toEqual(['stirling-pdf']);
   });
 
-  it('getCategoriesWithCounts не падает на пустом реестре', () => {
-    const counts = getCategoriesWithCounts();
-    expect(Array.isArray(counts)).toBe(true);
-  });
-
-  it('getRecentTools на пустом реестре возвращает пусто', () => {
+  it('getRecentTools фильтрует по окну и сортирует новые первыми', () => {
     const now = new Date('2026-06-10T00:00:00Z');
-    expect(getRecentTools(30, now)).toHaveLength(0);
+    const recent = getRecentTools(TOOLS, 30, now);
+    expect(recent.map((t) => t.slug)).toEqual(['calculator', 'stirling-pdf']);
+
+    expect(getRecentTools(TOOLS, 30, new Date('2026-09-01T00:00:00Z'))).toHaveLength(0);
   });
 });
 
 describe('searchTools', () => {
-  it('пустой запрос → пустой результат', () => {
-    expect(searchTools('')).toHaveLength(0);
-    expect(searchTools('   ')).toHaveLength(0);
+  it('пустой запрос → пусто', () => {
+    expect(searchTools(TOOLS, '')).toHaveLength(0);
+    expect(searchTools(TOOLS, '   ')).toHaveLength(0);
   });
 
-  it('на пустом реестре любой запрос → пустой результат', () => {
-    expect(searchTools('merge')).toHaveLength(0);
+  it('находит по русскому названию', () => {
+    const found = searchTools(TOOLS, 'калькулятор');
+    expect(found.map((r) => r.tool.slug)).toContain('calculator');
+  });
+
+  it('находит embedded по subTool и возвращает subTool', () => {
+    const found = searchTools(TOOLS, 'объединить');
+    const hit = found.find((r) => r.subTool?.slug === 'pdf-merge');
+    expect(hit).toBeDefined();
+    expect(hit?.tool.slug).toBe('stirling-pdf');
+    expect(hit?.subTool?.path).toBe('/merge');
+  });
+
+  it('скрытые инструменты в поиск не попадают', () => {
+    expect(searchTools(TOOLS, 'секрет')).toHaveLength(0);
   });
 });

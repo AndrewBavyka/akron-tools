@@ -23,6 +23,13 @@ icon: FileText
 tags: [example, demo]
 openMode: navigate
 
+# Опционально — витрины на главной портала и пометки:
+# isFeatured: true        # секция «Актуальное»
+# isFavorite: true        # секция «Наши любимые инструменты»
+# beta: true              # бейдж beta
+# addedAt: "2026-06-06"   # ISO-дата для секции «Новинки месяца»
+# longDescriptions: { ru: "...", en: "..." }   # длинное описание на странице
+
 docker:
   image: example/image:1.0.0
   port: 8080

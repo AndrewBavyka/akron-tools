@@ -24,6 +24,7 @@ class SubTool(RegistryModel):
     slug: str
     path: str = "/"
     names: LocalizedString = {}
+    tags: list[str] = []
 
 
 class EmbeddedTool(RegistryModel):

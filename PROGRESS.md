@@ -52,6 +52,20 @@
 - [ ] **06** — Защита/снятие защиты PDF + водяные знаки
   - 📄 `tasks/phase-2-documents/06-pdf-security-and-watermark.md`
 
+> ⚠️ Задачи 2.00–2.06 (свой PDF-бэкенд) **устарели** после миграции на drop-in
+> архитектуру: PDF-операции теперь закрывает Stirling-PDF (embedded). Финальная
+> переформулировка roadmap — отдельным шагом завершения миграции.
+
+---
+
+## Drop-in каталог
+
+- [x] **Tier 1 — Stirling-PDF + CyberChef** ✅ 2026-06-07
+- [x] **Tier 2 — Excalidraw + drawio** ✅ 2026-06-07
+- [x] **Backend-API сервисы — Gotenberg + rembg** (без карточек в портале) ✅ 2026-06-07
+- [ ] **Tier 3 — miniPaint** (свой Dockerfile)
+- [ ] **Collabora Online** (нужна WOPI-обёртка — отложено)
+
 ---
 
 ## Что дальше (preview, не запускать)

@@ -1,19 +1,37 @@
 slug: cyberchef
 version: '1.0.0'
-category: data
+category: utilities
 subdomain: chef
 
 names:
-  ru: 'CyberChef'
-  en: 'CyberChef'
+  ru: 'CyberChef — Утилиты'
+  en: 'CyberChef — Power Tools'
 descriptions:
-  ru: 'Кодирование, шифры, хеши, форматы данных — «швейцарский нож» для данных'
-  en: 'Encoding, ciphers, hashes, data formats — the cyber Swiss-army knife'
+  ru: '300+ операций: кодирование, хеши, шифрование, регулярки, форматирование, сжатие'
+  en: '300+ operations: encoding, hashing, encryption, regex, formatting'
 longDescriptions:
-  ru: 'Base64/hex, JWT, хеши, XML/JSON, regex, шифрование — сотни операций над данными в браузере, без отправки наружу.'
-  en: 'Base64/hex, JWT, hashes, XML/JSON, regex, crypto — hundreds of data operations in-browser, nothing leaves.'
-icon: Database
-tags: [base64, hex, hash, jwt, encode, decode, regex, json, xml, kodirovanie, hesh]
+  ru: 'Швейцарский нож для данных: Base64/hex, JWT, хеши (MD5/SHA), шифрование, XML/JSON, regex и сотни других операций — всё в браузере, ничего не уходит наружу.'
+  en: 'The cyber Swiss-army knife: Base64/hex, JWT, hashes, crypto, XML/JSON, regex and hundreds more — all in-browser, nothing leaves.'
+icon: ChefHat
+tags:
+  [
+    base64,
+    hex,
+    hash,
+    md5,
+    sha256,
+    encrypt,
+    decrypt,
+    jwt,
+    regex,
+    json,
+    xml,
+    decode,
+    encode,
+    кодирование,
+    хеш,
+    шифрование,
+  ]
 openMode: iframe
 isFavorite: true
 addedAt: '2026-06-07'
@@ -22,3 +40,5 @@ screenshots: [main.svg]
 docker:
   image: mpepping/cyberchef:latest
   port: 8000
+# subTools не делаем — CyberChef работает через «рецепты» по hash-URL,
+# прямые ссылки на отдельные операции хрупкие. Поиск — по тегам.

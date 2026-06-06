@@ -39,7 +39,8 @@ const buildIndex = (tools: ToolManifest[]): IndexEntry[] => {
           subTool,
           names: subTool.names,
           descriptions: tool.descriptions,
-          tags: tool.tags,
+          // Теги самого subTool + родителя — точнее находит конкретную операцию.
+          tags: [...(subTool.tags ?? []), ...tool.tags],
         });
       }
     }

@@ -1,7 +1,7 @@
 # rembg (удаление фона)
 
 **Upstream:** https://github.com/danielgatis/rembg
-**Образ:** `danielgatis/rembg:latest-cpu` (порт 7000)
+**Образ:** `danielgatis/rembg:2.0.76` (CPU; тег `-cpu` больше не публикуется) — порт 7000
 
 API удаления фона с изображений (нейросетевые модели, CPU-версия). **API-only** — без UI.
 

@@ -32,6 +32,12 @@ const embedded: EmbeddedTool = {
   isFavorite: true,
   addedAt: '2026-06-03',
   subTools: [
+    {
+      slug: 'pdf-watermark',
+      path: '/add-watermark',
+      names: { ru: 'Водяной знак', en: 'Watermark' },
+      tags: ['watermark', 'водяной'],
+    },
     { slug: 'pdf-merge', path: '/merge', names: { ru: 'Объединить PDF', en: 'Merge PDF' } },
   ],
 };
@@ -116,6 +122,13 @@ describe('searchTools', () => {
   it('находит по русскому названию', () => {
     const found = searchTools(TOOLS, 'калькулятор');
     expect(found.map((r) => r.tool.slug)).toContain('calculator');
+  });
+
+  it('находит subTool по его тегам (en + ru)', () => {
+    const byEn = searchTools(TOOLS, 'watermark').find((r) => r.subTool?.slug === 'pdf-watermark');
+    expect(byEn?.tool.slug).toBe('stirling-pdf');
+    const byRu = searchTools(TOOLS, 'водяной').find((r) => r.subTool?.slug === 'pdf-watermark');
+    expect(byRu).toBeDefined();
   });
 
   it('находит embedded по subTool и возвращает subTool', () => {

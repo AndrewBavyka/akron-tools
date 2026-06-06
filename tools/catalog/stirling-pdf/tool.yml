@@ -7,29 +7,13 @@ names:
   ru: 'PDF инструменты'
   en: 'PDF Tools'
 descriptions:
-  ru: '50+ операций с PDF: объединение, разделение, сжатие, OCR, подпись, конвертация'
-  en: '50+ PDF operations: merge, split, compress, OCR, sign, convert'
+  ru: '60+ операций с PDF: объединить, разделить, OCR, конвертация, защита, водяные знаки'
+  en: '60+ PDF operations: merge, split, OCR, convert, protect, watermark'
 longDescriptions:
   ru: 'Полный набор операций с PDF: страницы, безопасность, конвертация, OCR, редактирование. Всё внутри контура — файлы наружу не уходят.'
   en: 'Full PDF toolkit: page ops, security, conversion, OCR, editing. Fully self-hosted — files never leave the perimeter.'
-icon: Files
-tags:
-  [
-    pdf,
-    merge,
-    split,
-    compress,
-    rotate,
-    ocr,
-    sign,
-    watermark,
-    convert,
-    objedinit,
-    razdelit,
-    szhat,
-    podpis,
-    konvertaciya,
-  ]
+icon: FileText
+tags: [pdf, акробат, merge, split, ocr, sign, watermark, convert, объединить, сжать]
 openMode: iframe
 isFeatured: true
 isFavorite: true
@@ -41,106 +25,265 @@ docker:
   port: 8080
   env:
     DOCKER_ENABLE_SECURITY: 'false'
+    # Stirling v2 включает login-стену даже при DOCKER_ENABLE_SECURITY=false —
+    # явно отключаем логин (внутренний контур, auth у нас на уровне портала/SSO).
+    SECURITY_ENABLELOGIN: 'false'
     LANGS: 'ru_RU,en_GB'
     SYSTEM_DEFAULTLOCALE: 'ru_RU'
+    SYSTEM_FRONTENDURL: 'http://tools-pdf.localhost'
     SYSTEM_MAXFILESIZE: '500'
+    INSTALL_BOOK_AND_ADVANCED_HTML_OPS: 'false'
   volumes:
     - { name: configs, path: /configs }
     - { name: tessdata, path: /usr/share/tessdata }
     - { name: customfiles, path: /customFiles }
 
-# Операции внутри Stirling-PDF — индексируются в поиске портала. Пути — фронтенд-роуты
-# Stirling (open <host><path>). Сгруппированы по разделам приложения.
+# Операции внутри Stirling-PDF — индексируются в поиске портала (по имени + тегам).
+# path — фронтенд-роуты Stirling: открытие ведёт на <host><path>.
 subTools:
-  # --- Page operations ---
-  - { slug: pdf-merge, path: /merge-pdfs, names: { ru: 'Объединить PDF', en: 'Merge PDF' } }
-  - { slug: pdf-split, path: /split-pdfs, names: { ru: 'Разделить PDF', en: 'Split PDF' } }
-  - { slug: pdf-rotate, path: /rotate-pdf, names: { ru: 'Повернуть страницы', en: 'Rotate Pages' } }
+  # --- Операции со страницами ---
+  - {
+      slug: pdf-merge,
+      path: /merge-pdfs,
+      names: { ru: 'Объединить PDF', en: 'Merge PDF' },
+      tags: [merge, объединить, склеить],
+    }
+  - {
+      slug: pdf-split,
+      path: /split-pdfs,
+      names: { ru: 'Разделить PDF', en: 'Split PDF' },
+      tags: [split, разделить, разбить],
+    }
+  - {
+      slug: pdf-rotate,
+      path: /rotate-pdf,
+      names: { ru: 'Повернуть PDF', en: 'Rotate PDF' },
+      tags: [rotate, повернуть],
+    }
+  - {
+      slug: pdf-organize,
+      path: /pdf-organizer,
+      names: { ru: 'Упорядочить страницы', en: 'Organize Pages' },
+      tags: [reorder, переставить],
+    }
   - {
       slug: pdf-remove-pages,
       path: /remove-pages,
       names: { ru: 'Удалить страницы', en: 'Remove Pages' },
+      tags: [delete, удалить],
     }
   - {
-      slug: pdf-rearrange,
-      path: /rearrange-pages,
-      names: { ru: 'Переставить страницы', en: 'Reorganize Pages' },
+      slug: pdf-multi-layout,
+      path: /multi-page-layout,
+      names: { ru: 'Несколько на странице', en: 'Multi-page Layout' },
+      tags: [layout, n-up],
+    }
+  - {
+      slug: pdf-scale,
+      path: /scale-pages,
+      names: { ru: 'Масштабировать', en: 'Scale Pages' },
+      tags: [scale, размер],
     }
   - {
       slug: pdf-page-numbers,
       path: /add-page-numbers,
-      names: { ru: 'Добавить нумерацию', en: 'Add Page Numbers' },
+      names: { ru: 'Номера страниц', en: 'Page Numbers' },
+      tags: [numbers, нумерация],
+    }
+  # --- Сжатие / оптимизация ---
+  - {
+      slug: pdf-compress,
+      path: /compress-pdf,
+      names: { ru: 'Сжать PDF', en: 'Compress PDF' },
+      tags: [compress, сжать, уменьшить],
     }
   - {
-      slug: pdf-multi-page-layout,
-      path: /multi-page-layout,
-      names: { ru: 'Несколько страниц на лист', en: 'Multi-Page Layout' },
+      slug: pdf-flatten,
+      path: /flatten,
+      names: { ru: 'Сплющить PDF', en: 'Flatten PDF' },
+      tags: [flatten],
     }
   - {
-      slug: pdf-scale-pages,
-      path: /scale-pages,
-      names: { ru: 'Масштаб страниц', en: 'Scale Pages' },
+      slug: pdf-repair,
+      path: /repair,
+      names: { ru: 'Восстановить PDF', en: 'Repair PDF' },
+      tags: [repair, исправить],
     }
-  - { slug: pdf-crop, path: /crop, names: { ru: 'Обрезать PDF', en: 'Crop PDF' } }
-  # --- Convert: to PDF ---
-  - { slug: word-to-pdf, path: /file-to-pdf, names: { ru: 'Word в PDF', en: 'Word to PDF' } }
-  - { slug: img-to-pdf, path: /img-to-pdf, names: { ru: 'Изображения в PDF', en: 'Images to PDF' } }
-  - { slug: html-to-pdf, path: /html-to-pdf, names: { ru: 'HTML в PDF', en: 'HTML to PDF' } }
+  # --- Конвертация В PDF ---
+  - {
+      slug: img-to-pdf,
+      path: /img-to-pdf,
+      names: { ru: 'Картинки → PDF', en: 'Images to PDF' },
+      tags: [convert, jpg, png],
+    }
+  - {
+      slug: file-to-pdf,
+      path: /file-to-pdf,
+      names: { ru: 'Office → PDF', en: 'Office to PDF' },
+      tags: [word, excel, ppt, docx, xlsx, pptx],
+    }
+  - {
+      slug: url-to-pdf,
+      path: /url-to-pdf,
+      names: { ru: 'URL → PDF', en: 'URL to PDF' },
+      tags: [url, html, web],
+    }
+  - {
+      slug: html-to-pdf,
+      path: /html-to-pdf,
+      names: { ru: 'HTML → PDF', en: 'HTML to PDF' },
+      tags: [html],
+    }
   - {
       slug: markdown-to-pdf,
       path: /markdown-to-pdf,
-      names: { ru: 'Markdown в PDF', en: 'Markdown to PDF' },
+      names: { ru: 'Markdown → PDF', en: 'Markdown to PDF' },
+      tags: [md, markdown],
     }
-  # --- Convert: from PDF ---
-  - { slug: pdf-to-word, path: /pdf-to-word, names: { ru: 'PDF в Word', en: 'PDF to Word' } }
   - {
-      slug: pdf-to-presentation,
-      path: /pdf-to-presentation,
-      names: { ru: 'PDF в PowerPoint', en: 'PDF to PowerPoint' },
+      slug: pdf-to-pdfa,
+      path: /pdf-to-pdfa,
+      names: { ru: 'PDF → PDF/A', en: 'PDF to PDF/A' },
+      tags: [pdfa, archive],
     }
-  - { slug: pdf-to-text, path: /pdf-to-text, names: { ru: 'PDF в текст', en: 'PDF to Text' } }
-  - { slug: pdf-to-img, path: /pdf-to-img, names: { ru: 'PDF в изображения', en: 'PDF to Images' } }
-  - { slug: pdf-to-csv, path: /extract-csv, names: { ru: 'PDF в CSV', en: 'PDF to CSV' } }
-  - { slug: pdf-to-xml, path: /pdf-to-xml, names: { ru: 'PDF в XML', en: 'PDF to XML' } }
-  - { slug: pdf-to-pdfa, path: /pdf-to-pdfa, names: { ru: 'PDF в PDF/A', en: 'PDF to PDF/A' } }
-  # --- Security ---
+  # --- Конвертация ИЗ PDF ---
+  - {
+      slug: pdf-to-img,
+      path: /pdf-to-img,
+      names: { ru: 'PDF → картинки', en: 'PDF to Images' },
+      tags: [jpg, png, convert],
+    }
+  - {
+      slug: pdf-to-word,
+      path: /pdf-to-word,
+      names: { ru: 'PDF → Word', en: 'PDF to Word' },
+      tags: [word, docx],
+    }
+  - {
+      slug: pdf-to-ppt,
+      path: /pdf-to-presentation,
+      names: { ru: 'PDF → PowerPoint', en: 'PDF to PowerPoint' },
+      tags: [pptx, presentation],
+    }
+  - {
+      slug: pdf-to-text,
+      path: /pdf-to-text,
+      names: { ru: 'PDF → текст', en: 'PDF to Text' },
+      tags: [text, txt],
+    }
+  - {
+      slug: pdf-to-html,
+      path: /pdf-to-html,
+      names: { ru: 'PDF → HTML', en: 'PDF to HTML' },
+      tags: [html],
+    }
+  - {
+      slug: pdf-to-xml,
+      path: /pdf-to-xml,
+      names: { ru: 'PDF → XML', en: 'PDF to XML' },
+      tags: [xml],
+    }
+  - {
+      slug: pdf-to-csv,
+      path: /pdf-to-csv,
+      names: { ru: 'PDF → CSV (таблицы)', en: 'PDF to CSV' },
+      tags: [csv, tables],
+    }
+  - {
+      slug: pdf-to-md,
+      path: /pdf-to-markdown,
+      names: { ru: 'PDF → Markdown', en: 'PDF to Markdown' },
+      tags: [markdown, md],
+    }
+  - {
+      slug: pdf-extract-img,
+      path: /extract-images,
+      names: { ru: 'Извлечь картинки', en: 'Extract Images' },
+      tags: [extract, images],
+    }
+  # --- Безопасность ---
   - {
       slug: pdf-add-password,
       path: /add-password,
-      names: { ru: 'Установить пароль', en: 'Add Password' },
+      names: { ru: 'Защитить паролем', en: 'Add Password' },
+      tags: [password, защита],
     }
   - {
       slug: pdf-remove-password,
       path: /remove-password,
       names: { ru: 'Снять пароль', en: 'Remove Password' },
+      tags: [unlock, снять],
     }
   - {
       slug: pdf-permissions,
       path: /change-permissions,
-      names: { ru: 'Права доступа', en: 'Change Permissions' },
+      names: { ru: 'Права доступа PDF', en: 'PDF Permissions' },
+      tags: [permissions, права],
     }
-  - { slug: pdf-sign, path: /sign, names: { ru: 'Подписать PDF', en: 'Sign PDF' } }
   - {
       slug: pdf-watermark,
       path: /add-watermark,
-      names: { ru: 'Водяной знак', en: 'Add Watermark' },
+      names: { ru: 'Водяной знак', en: 'Watermark' },
+      tags: [watermark, водяной],
     }
-  - { slug: pdf-redact, path: /redact, names: { ru: 'Редактирование (скрытие)', en: 'Redact' } }
-  - { slug: pdf-sanitize, path: /sanitize-pdf, names: { ru: 'Очистить PDF', en: 'Sanitize PDF' } }
-  # --- Content & editing ---
-  - { slug: pdf-compress, path: /compress-pdf, names: { ru: 'Сжать PDF', en: 'Compress PDF' } }
-  - { slug: pdf-ocr, path: /ocr-pdf, names: { ru: 'Распознать текст (OCR)', en: 'OCR' } }
-  - { slug: pdf-compare, path: /compare, names: { ru: 'Сравнить PDF', en: 'Compare' } }
-  - { slug: pdf-metadata, path: /change-metadata, names: { ru: 'Метаданные', en: 'Edit Metadata' } }
   - {
-      slug: pdf-extract-images,
-      path: /extract-images,
-      names: { ru: 'Извлечь изображения', en: 'Extract Images' },
+      slug: pdf-stamp,
+      path: /add-stamp,
+      names: { ru: 'Штамп на PDF', en: 'Stamp PDF' },
+      tags: [stamp, печать],
     }
-  - { slug: pdf-add-stamp, path: /stamp, names: { ru: 'Добавить штамп', en: 'Add Stamp' } }
   - {
-      slug: pdf-get-info,
-      path: /get-info-on-pdf,
-      names: { ru: 'Информация о PDF', en: 'Get PDF Info' },
+      slug: pdf-sign,
+      path: /sign,
+      names: { ru: 'Подписать PDF', en: 'Sign PDF' },
+      tags: [sign, подпись],
     }
-  - { slug: pdf-overlay, path: /overlay-pdfs, names: { ru: 'Наложить PDF', en: 'Overlay PDFs' } }
+  - {
+      slug: pdf-sanitize,
+      path: /sanitize-pdf,
+      names: { ru: 'Очистить PDF', en: 'Sanitize PDF' },
+      tags: [sanitize, чистка],
+    }
+  - {
+      slug: pdf-redact-auto,
+      path: /auto-redact,
+      names: { ru: 'Авто-закрашивание', en: 'Auto Redact' },
+      tags: [redact, закрасить],
+    }
+  - {
+      slug: pdf-redact,
+      path: /redact,
+      names: { ru: 'Закрасить вручную', en: 'Redact Manually' },
+      tags: [redact, manual],
+    }
+  # --- Прочее ---
+  - {
+      slug: pdf-ocr,
+      path: /ocr-pdf,
+      names: { ru: 'OCR распознавание', en: 'OCR' },
+      tags: [ocr, распознать, скан],
+    }
+  - {
+      slug: pdf-metadata,
+      path: /change-metadata,
+      names: { ru: 'Метаданные PDF', en: 'Edit Metadata' },
+      tags: [metadata, метаданные],
+    }
+  - {
+      slug: pdf-compare,
+      path: /compare,
+      names: { ru: 'Сравнить PDF', en: 'Compare PDFs' },
+      tags: [compare, diff, сравнить],
+    }
+  - {
+      slug: pdf-blank-detect,
+      path: /detect-blank-pages,
+      names: { ru: 'Удалить пустые стр.', en: 'Remove Blank Pages' },
+      tags: [blank, empty],
+    }
+  - {
+      slug: pdf-show-js,
+      path: /show-javascript,
+      names: { ru: 'JS в PDF', en: 'Show JavaScript in PDF' },
+      tags: [javascript, security],
+    }

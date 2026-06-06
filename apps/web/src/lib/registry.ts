@@ -12,6 +12,7 @@ const subTool = z.object({
   slug: z.string(),
   path: z.string().default('/'),
   names: localized.default({}),
+  tags: z.array(z.string()).optional(),
 });
 
 const base = {

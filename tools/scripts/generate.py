@@ -121,6 +121,14 @@ def build_service(
         "networks": [EDGE_NETWORK],
     }
 
+    # Платформа образа (для amd64-only образов на arm-хостах — эмуляция через QEMU).
+    if docker.get("platform"):
+        service["platform"] = docker["platform"]
+
+    # Команда запуска контейнера (например, rembg server mode: "s").
+    if docker.get("command"):
+        service["command"] = docker["command"]
+
     env = docker.get("env") or {}
     if env:
         # Значения приводим к строкам — docker-compose ждёт строковые env.
@@ -202,6 +210,17 @@ def _collect_screenshots(slug: str, names: list[str]) -> list[str]:
     return urls
 
 
+def _sub_tool_entry(st: dict[str, Any]) -> dict[str, Any]:
+    entry: dict[str, Any] = {
+        "slug": st["slug"],
+        "path": st.get("path", "/"),
+        "names": st.get("names", {}),
+    }
+    if st.get("tags"):
+        entry["tags"] = st["tags"]
+    return entry
+
+
 def build_registry(manifests: list[dict[str, Any]], **opts: Any) -> dict[str, Any]:
     tools: list[dict[str, Any]] = []
     for manifest in manifests:
@@ -243,14 +262,7 @@ def build_registry(manifests: list[dict[str, Any]], **opts: Any) -> dict[str, An
             entry["screenshots"] = screenshots
         sub_tools = manifest.get("subTools")
         if sub_tools:
-            entry["subTools"] = [
-                {
-                    "slug": st["slug"],
-                    "path": st.get("path", "/"),
-                    "names": st.get("names", {}),
-                }
-                for st in sub_tools
-            ]
+            entry["subTools"] = [_sub_tool_entry(st) for st in sub_tools]
         tools.append(entry)
     return {"tools": tools}
 

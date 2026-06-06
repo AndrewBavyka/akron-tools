@@ -367,6 +367,34 @@ _Этот раздел обновляется в конце каждой вып�
     Реестровые тесты переведены на динамический подсчёт (не ломаются при добавлении инструментов).
   - **CI не трогал** — по стоящему решению «пока без CI».
 
+### Drop-in каталог (наполнение)
+
+- **Каталог: Tier 1 + Tier 2 + API-сервисы** (2026-06-07). Установлены 6 drop-in инструментов
+  через `just tool-install` + `just apply`:
+  - **Embedded (4 карточки в портале):** `stirling-pdf` (Stirling-PDF `:latest-fat`, **40 subTools**
+    с тегами — страницы/конвертация/безопасность/OCR), `cyberchef` (utilities), `excalidraw`,
+    `drawio`. Все `openMode: iframe` — открываются внутри хаба (деталка → «Открыть» → iframe +
+    «Во весь экран»), возврат кнопкой «Назад».
+  - **API-only (без subdomain → НЕ в реестре портала):** `gotenberg` (HTML/Office→PDF),
+    `rembg` (удаление фона). Доступны бэкенду по сети `akron-tools-edge`.
+  - **Доработки:** `SubTool.tags` (тип + generate.py + search-индекс + API-схема) — поиск находит
+    операции по тегам (`watermark`→«Водяной знак»). Генератор: проброс `platform`/`command`
+    (rembg amd64-only → QEMU; server-mode). Иконки `ChefHat/PenTool/Network/FileSpreadsheet`.
+  - **Проверено вживую (Docker):** 4 UI-тула роутятся через Traefik (HTTP 200 на
+    `tools-{pdf,chef,board,draw}.localhost`), gotenberg `/health` + rembg `/api` = 200 на edge-сети
+    и **не** опубликованы наружу; `/api/v1/registry` отдаёт 4 карточки; поиск по subTool-тегам
+    работает. typecheck/lint/test (фронт 49, registry 12) + mypy (53) + pytest 26 — зелёные.
+  - **Решения:** `subdomain` короткий (`pdf`/`chef`/…), хост = `<EMBEDDED_PREFIX>+subdomain` =
+    `tools-pdf.localhost` (как в ТЗ). `openMode: iframe` вместо `navigate` из ТЗ — по более
+    раннему согласованию (нужен возврат в хаб). **Stirling v2** включает login-стену даже при
+    `DOCKER_ENABLE_SECURITY=false` → добавлен `SECURITY_ENABLELOGIN=false`. rembg-тег `-cpu`
+    больше не публикуется → `2.0.76` + `platform: linux/amd64`. miniPaint и Collabora —
+    отложены (Collabora требует WOPI-хост).
+  - **Известное:** инфра (`bt-postgres/redis/minio`) поднята старым `just up` под проектом
+    `browserytools-dev`, а tools — под `akron-tools` (корневой compose их `include`'ит). При
+    одновременном `up` обоих — конфликт имён контейнеров; для drop-in поднимаем tools+edge
+    отдельно. Унификация compose-проектов — отдельная мелкая задача.
+
 <!-- КОНЕЦ АВТО-ОБНОВЛЯЕМОЙ ЧАСТИ -->
 
 ## Решения, которые откладываются

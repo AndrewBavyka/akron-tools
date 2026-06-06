@@ -4,16 +4,16 @@ category: design
 subdomain: board
 
 names:
-  ru: 'Excalidraw'
-  en: 'Excalidraw'
+  ru: 'Whiteboard (Excalidraw)'
+  en: 'Whiteboard'
 descriptions:
-  ru: 'Виртуальная доска для схем и набросков в рисованном стиле'
-  en: 'Virtual whiteboard for sketches and diagrams'
+  ru: 'Доска для скетчей, схем и совместной работы. Идеально для созвонов и быстрых набросков'
+  en: 'Whiteboard for sketches and diagrams'
 longDescriptions:
-  ru: 'Доска для быстрых схем, вайрфреймов и набросков. Данные хранятся локально в браузере.'
-  en: 'Whiteboard for quick diagrams, wireframes and sketches. Data stays local in the browser.'
-icon: Palette
-tags: [whiteboard, diagram, sketch, draw, doska, shema, nabrosok]
+  ru: 'Виртуальная доска в рисованном стиле: быстрые схемы, вайрфреймы, наброски. Данные хранятся локально в браузере.'
+  en: 'Hand-drawn style whiteboard: quick diagrams, wireframes, sketches. Data stays local in the browser.'
+icon: PenTool
+tags: [whiteboard, sketch, diagram, доска, скетч, draw, рисовать, флипчарт]
 openMode: iframe
 addedAt: '2026-06-07'
 

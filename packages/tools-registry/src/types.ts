@@ -27,6 +27,8 @@ export interface SubTool {
   slug: string;
   path: string;
   names: LocalizedString;
+  /** Теги для поиска (оба языка) — напр. ['watermark', 'водяной']. */
+  tags?: string[];
 }
 
 /**

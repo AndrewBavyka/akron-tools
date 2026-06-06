@@ -14,5 +14,9 @@ icon: Image
 tags: [image, background, removal, fon, udalenie-fona]
 
 docker:
-  image: danielgatis/rembg:latest-cpu
+  # CPU-образ (тег -cpu больше не публикуется; latest/2.x — CPU-сборка).
+  # Образ только amd64 → на arm-хостах (Apple Silicon) идёт через QEMU-эмуляцию.
+  image: danielgatis/rembg:2.0.76
+  platform: linux/amd64
+  command: ['s', '--host', '0.0.0.0', '--port', '7000']
   port: 7000

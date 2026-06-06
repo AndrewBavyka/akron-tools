@@ -1,12 +1,14 @@
 import {
   Calculator,
   CaseSensitive,
+  ChefHat,
   Code,
   Combine,
   Database,
   File as FileIcon,
   FileImage,
   Files,
+  FileSpreadsheet,
   FileText,
   Headphones,
   Image,
@@ -14,7 +16,9 @@ import {
   ListChecks,
   Lock,
   Minimize2,
+  Network,
   Palette,
+  PenTool,
   RotateCw,
   Sparkles,
   SplitSquareVertical,
@@ -55,6 +59,10 @@ const ICONS: Record<string, LucideIcon> = {
   Palette,
   Sparkles,
   Wrench,
+  ChefHat,
+  PenTool,
+  Network,
+  FileSpreadsheet,
 };
 
 /** Возвращает иконку по имени; неизвестное имя → дефолтная иконка файла. */

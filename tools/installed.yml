@@ -10,3 +10,8 @@
 # что именно включать). Заполняется явно, не автоматически.
 tools:
   - cyberchef
+  - stirling-pdf
+  - excalidraw
+  - drawio
+  - gotenberg
+  - rembg

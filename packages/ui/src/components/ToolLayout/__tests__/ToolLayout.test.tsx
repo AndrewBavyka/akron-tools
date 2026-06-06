@@ -1,7 +1,7 @@
-import { getToolBySlug } from '@browserytools/tools-registry';
 import { screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
+import { mockManifest } from '../../../../tests/manifest';
 import { renderWithI18n } from '../../../../tests/render';
 import type { ToolLinkProps } from '../../../lib/link';
 import { ToolLayout } from '../ToolLayout';
@@ -14,28 +14,26 @@ const TestLink = ({ to, children, className, ...rest }: ToolLinkProps) => (
 );
 
 describe('ToolLayout', () => {
-  const manifest = getToolBySlug('pdf-merge');
-
-  it('рендерит шапку, кнопку «назад» и компактные похожие инструменты', () => {
-    if (!manifest) throw new Error('manifest pdf-merge not found');
-
+  it('рендерит шапку, кнопку «назад» и контент', () => {
     renderWithI18n(
-      <ToolLayout manifest={manifest} linkComponent={TestLink} getCategoryColor={() => '#DC2626'}>
+      <ToolLayout
+        manifest={mockManifest}
+        linkComponent={TestLink}
+        getCategoryColor={() => '#DC2626'}
+      >
         <div>tool body</div>
       </ToolLayout>,
     );
 
     // Заголовок инструмента.
-    expect(screen.getByRole('heading', { level: 1, name: 'Объединить PDF' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Тестовый инструмент' }),
+    ).toBeInTheDocument();
     // Кнопка «назад» (App Store-стиль) вместо хлебных крошек.
     expect(screen.getByRole('button', { name: 'Назад' })).toBeInTheDocument();
     // Контент.
     expect(screen.getByText('tool body')).toBeInTheDocument();
-    // Секция похожих инструментов (в категории documents есть другие).
-    expect(
-      screen.getByRole('heading', { level: 2, name: 'Похожие инструменты' }),
-    ).toBeInTheDocument();
-    // Ссылка на другой инструмент категории (компактная карточка).
-    expect(screen.getByRole('link', { name: 'Разделить PDF' })).toBeInTheDocument();
+    // Секция «похожих» инструментов не рендерится — статический реестр пуст (drop-in
+    // архитектура; связанные инструменты появятся при рантайм-наполнении реестра).
   });
 });

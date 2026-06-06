@@ -8,7 +8,7 @@ celery_app = Celery(
     "browserytools",
     broker=settings.celery_broker_url,
     backend=settings.celery_result_backend,
-    include=["api.tasks._demo", "api.tasks.error_handler", "api.tasks.documents.base"],
+    include=["api.tasks.error_handler"],
 )
 
 celery_app.conf.task_track_started = True

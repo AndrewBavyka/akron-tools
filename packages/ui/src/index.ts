@@ -15,42 +15,16 @@ export type {
   FileValidationRules,
   ValidationResult,
 } from './components/FileDropzone';
-export { JobProgress, useJobStatus } from './components/JobProgress';
-export type {
-  JobProgressProps,
-  UseJobStatusOptions,
-  UseJobStatusReturn,
-} from './components/JobProgress';
-export { ResultPanel } from './components/ResultPanel';
-export type { ResultPanelProps } from './components/ResultPanel';
 export { ToolErrorBoundary } from './components/ToolErrorBoundary';
 export { CommandPalette } from './components/CommandPalette';
 export type { CommandPaletteProps } from './components/CommandPalette';
-export { PdfToolTemplate, PdfFilePreview } from './components/PdfToolTemplate';
-export type {
-  PdfToolTemplateProps,
-  PdfUploadConfig,
-  OptionsFormProps,
-} from './components/PdfToolTemplate';
-export { PdfPageGrid, PdfPageThumbnail } from './components/PdfPageGrid';
-export type { PdfPageGridProps } from './components/PdfPageGrid';
 
 // Аналитика (client-агностичный контекст; реальный клиент даёт приложение)
 export { AnalyticsProvider, useAnalytics } from './analytics';
 export type { ToolAnalyticsClient, ToolTrackerHandle } from './analytics';
 
 // Хуки
-export { useJob, uploadFiles, useToolAnalytics } from './hooks';
-export type {
-  JobState,
-  JobResult,
-  JobError,
-  UseJobOptions,
-  UseJobReturn,
-  SubmitResponse,
-  JobBackendStatus,
-  JobStatusPayload,
-} from './hooks';
+export { useToolAnalytics } from './hooks';
 
 // Утилиты
 export { resolveIcon } from './lib/icons';

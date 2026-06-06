@@ -16,10 +16,8 @@ from .middleware.error_capture import ErrorCaptureMiddleware
 from .middleware.logging import AccessLogMiddleware
 from .middleware.request_id import RequestIdMiddleware
 from .rate_limit import limiter
-from .routers import admin, analytics, health, jobs
+from .routers import admin, analytics, health
 from .routers.auth import router as auth_router
-from .routers.documents import DOCUMENT_ROUTERS
-from .routers.tools import _demo as tools_demo
 from .storage.minio import MinioStorage
 
 logger = get_logger("api.lifespan")
@@ -82,11 +80,7 @@ app.add_middleware(RequestIdMiddleware)
 
 app.include_router(health.router)
 app.include_router(auth_router)
-app.include_router(tools_demo.router)
-app.include_router(jobs.router)
 app.include_router(analytics.router)
 app.include_router(admin.router)
-for _doc_router in DOCUMENT_ROUTERS:
-    app.include_router(_doc_router)
 
 Instrumentator().instrument(app).expose(app)

@@ -5,9 +5,3 @@ declare module '*?url' {
   const src: string;
   export default src;
 }
-
-/** Воркер pdfjs (грузим как ?url для GlobalWorkerOptions.workerSrc). */
-declare module 'pdfjs-dist/build/pdf.worker.mjs?url' {
-  const src: string;
-  export default src;
-}

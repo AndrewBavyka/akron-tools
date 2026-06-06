@@ -1,5 +1,4 @@
 import { createRootRoute, createRoute, createRouter } from '@tanstack/react-router';
-import { lazy } from 'react';
 
 import { CategoryPage } from '@/routes/categories.$slug';
 import { FavoritesPage } from '@/routes/favorites';
@@ -46,21 +45,12 @@ const categoryRoute = createRoute({
   component: CategoryPage,
 });
 
-// Dev-роут для демонстрации PdfToolTemplate (задача 2.00). НЕ в реестре инструментов.
-const PdfToolExample = lazy(() => import('@/tools/_pdf-tool-example'));
-const devPdfExampleRoute = createRoute({
-  getParentRoute: () => rootRoute,
-  path: '/dev/pdf-example',
-  component: PdfToolExample,
-});
-
 const routeTree = rootRoute.addChildren([
   indexRoute,
   toolRoute,
   popularRoute,
   favoritesRoute,
   categoryRoute,
-  devPdfExampleRoute,
 ]);
 
 // defaultViewTransition: бесшовные переходы между страницами (вход в инструмент, назад)

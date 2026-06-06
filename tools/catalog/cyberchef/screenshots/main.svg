@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800">
+  <rect width="1280" height="800" fill="#1e1b2e"/>
+  <rect x="40" y="40" width="380" height="720" rx="12" fill="#2a2640"/>
+  <rect x="440" y="40" width="380" height="720" rx="12" fill="#2a2640"/>
+  <rect x="840" y="40" width="400" height="720" rx="12" fill="#2a2640"/>
+  <text x="640" y="410" fill="#a78bfa" font-family="sans-serif" font-size="40" text-anchor="middle">CyberChef — recipe</text>
+</svg>

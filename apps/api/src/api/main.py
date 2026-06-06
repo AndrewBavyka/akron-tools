@@ -16,7 +16,7 @@ from .middleware.error_capture import ErrorCaptureMiddleware
 from .middleware.logging import AccessLogMiddleware
 from .middleware.request_id import RequestIdMiddleware
 from .rate_limit import limiter
-from .routers import admin, analytics, health, registry
+from .routers import admin, analytics, health, registry, reviews
 from .routers.auth import router as auth_router
 from .services.registry import RegistryService
 from .storage.minio import MinioStorage
@@ -85,5 +85,6 @@ app.include_router(auth_router)
 app.include_router(analytics.router)
 app.include_router(admin.router)
 app.include_router(registry.router)
+app.include_router(reviews.router)
 
 Instrumentator().instrument(app).expose(app)

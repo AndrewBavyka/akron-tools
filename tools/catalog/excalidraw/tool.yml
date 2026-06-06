@@ -14,7 +14,7 @@ longDescriptions:
   en: 'Whiteboard for quick diagrams, wireframes and sketches. Data stays local in the browser.'
 icon: Palette
 tags: [whiteboard, diagram, sketch, draw, doska, shema, nabrosok]
-openMode: navigate
+openMode: iframe
 addedAt: '2026-06-07'
 
 docker:

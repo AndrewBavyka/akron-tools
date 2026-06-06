@@ -57,6 +57,27 @@
     "results": "Matching tools",
     "empty": "Nothing found"
   },
+  "detail": {
+    "open": "Open",
+    "back": "Back",
+    "fullscreen": "Fullscreen",
+    "openExternal": "New tab",
+    "tabsLabel": "Tool sections",
+    "about": "About",
+    "reviews": "Reviews"
+  },
+  "reviews": {
+    "count_one": "{{count}} review",
+    "count_other": "{{count}} reviews",
+    "leaveTitle": "Leave a review",
+    "yourRating": "Your rating",
+    "yourReview": "Your review",
+    "placeholder": "Share your experience with this tool…",
+    "submit": "Submit",
+    "sending": "Sending…",
+    "error": "Failed to submit review",
+    "empty": "No reviews yet — be the first"
+  },
   "pdf": {
     "merge": {
       "keepBookmarks": "Keep bookmarks",

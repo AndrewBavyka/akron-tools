@@ -59,6 +59,29 @@
     "results": "Найденные инструменты",
     "empty": "Ничего не найдено"
   },
+  "detail": {
+    "open": "Открыть",
+    "back": "Назад",
+    "fullscreen": "Во весь экран",
+    "openExternal": "В новой вкладке",
+    "tabsLabel": "Разделы инструмента",
+    "about": "Описание",
+    "reviews": "Отзывы"
+  },
+  "reviews": {
+    "count_one": "{{count}} отзыв",
+    "count_few": "{{count}} отзыва",
+    "count_many": "{{count}} отзывов",
+    "count_other": "{{count}} отзыва",
+    "leaveTitle": "Оставить отзыв",
+    "yourRating": "Ваша оценка",
+    "yourReview": "Ваш отзыв",
+    "placeholder": "Поделитесь впечатлением об инструменте…",
+    "submit": "Отправить",
+    "sending": "Отправка…",
+    "error": "Не удалось отправить отзыв",
+    "empty": "Пока нет отзывов — будьте первым"
+  },
   "pdf": {
     "merge": {
       "keepBookmarks": "Сохранить закладки",

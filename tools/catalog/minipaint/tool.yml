@@ -14,7 +14,7 @@ longDescriptions:
   en: 'Image editor with layers, filters and selection tools. Runs fully in the browser.'
 icon: Image
 tags: [image, editor, layers, filters, photoshop, redaktor, sloi, filtry]
-openMode: navigate
+openMode: iframe
 addedAt: '2026-06-07'
 
 docker:

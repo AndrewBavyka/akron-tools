@@ -1,22 +1,6 @@
-# Корневой compose: Traefik (reverse proxy по subdomain) + инфраструктура.
-#
-#   docker compose up -d                       # traefik + PG/Redis/MinIO
-#   docker compose -f docker-compose.yml -f docker-compose.tools.yml up -d   # + drop-in tools
-#
-# docker-compose.tools.yml — АВТОГЕНЕРИРУЕТСЯ (tools/scripts/generate.py из
-# tools/installed.yml + tools/catalog), в git не коммитится.
-#
-# Drop-in инструменты роутятся по subdomain: <EMBEDDED_PREFIX><subdomain>.<BASE_DOMAIN>
-# (dev: tools-pdf.localhost, prod: tools-pdf.akron-holding.ru).
-#
-# portal (apps/web) и api (apps/api) пока работают на хосте через `just dev-*` —
-# их контейнеризация и роутинг за Traefik появятся при переезде в прод (Phase 8).
 name: akron-tools
 
 services:
-  # Прокси docker-сокета: Traefik общается с Docker API по HTTP через него, а не
-  # держит сырой сокет. Это и безопаснее (read-only, белый список эндпоинтов — важно
-  # для закрытого контура), и обходит проблему доступа Traefik v3 к сокету Docker Desktop.
   docker-socket-proxy:
     image: tecnativa/docker-socket-proxy:0.3.0
     container_name: at-docker-proxy
@@ -25,10 +9,7 @@ services:
       NETWORKS: '1'
       SERVICES: '1'
       TASKS: '1'
-      # Остальное запрещено (POST, exec, образы и т.п.) — Traefik только читает.
     volumes:
-      # Путь к docker-сокету хоста. Linux/прод — /var/run/docker.sock; Docker Desktop
-      # (macOS) — ~/.docker/run/docker.sock, задаётся через DOCKER_SOCK в .env.
       - ${DOCKER_SOCK:-/var/run/docker.sock}:/var/run/docker.sock:ro
     networks:
       - edge
@@ -46,10 +27,8 @@ services:
       - --providers.docker.network=akron-tools-edge
       - --entrypoints.web.address=:80
       - --entrypoints.websecure.address=:443
-      # Дашборд Traefik (диагностика роутеров) — только на localhost-порту 8090.
       - --api.dashboard=true
       - --api.insecure=true
-      # Динамическая конфигурация (TLS в проде) — из примонтированного файла.
       - --providers.file.directory=/etc/traefik/dynamic
       - --providers.file.watch=true
     ports:
@@ -62,9 +41,6 @@ services:
     networks:
       - edge
     restart: unless-stopped
-
-  # Инфраструктура (PostgreSQL, Redis, MinIO) — определена в infra/compose.
-  # Подключаем её сюда через extends-механику include.
 
 include:
   - path: infra/compose/docker-compose.yml

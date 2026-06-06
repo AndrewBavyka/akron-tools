@@ -18,6 +18,8 @@ export type {
 export { ToolErrorBoundary } from './components/ToolErrorBoundary';
 export { CommandPalette } from './components/CommandPalette';
 export type { CommandPaletteProps } from './components/CommandPalette';
+export { StarRating } from './components/StarRating';
+export type { StarRatingProps } from './components/StarRating';
 
 // Аналитика (client-агностичный контекст; реальный клиент даёт приложение)
 export { AnalyticsProvider, useAnalytics } from './analytics';

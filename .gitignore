@@ -49,6 +49,8 @@ infra/compose/data/
 # Drop-in инструменты: автогенерируемые артефакты (tools/scripts/generate.py)
 docker-compose.tools.yml
 tools/registry.json
+# Скриншоты инструментов копируются генератором из tools/catalog/*/screenshots
+apps/web/public/tools/
 
 # TLS приватные ключи (сертификаты-цепочки .pem можно, ключи — нет)
 infra/traefik/certs/*-key.pem

@@ -14,7 +14,7 @@ longDescriptions:
   en: 'Diagram editor with many templates and shapes. Works offline, files stay local.'
 icon: Palette
 tags: [diagram, flowchart, uml, bpmn, drawio, diagramma, blok-shema, shema]
-openMode: navigate
+openMode: iframe
 addedAt: '2026-06-07'
 
 docker:

@@ -7,6 +7,7 @@ import { NotFound } from '@/routes/not-found';
 import { PopularPage } from '@/routes/popular';
 import { RootLayout } from '@/routes/__root';
 import { ToolPage } from '@/routes/tools/$slug';
+import { ToolRunPage } from '@/routes/tools/$slug.run';
 
 // Code-based роутинг (без codegen-плагина) — типобезопасно и достаточно для каркаса.
 const rootRoute = createRootRoute({
@@ -24,6 +25,13 @@ const toolRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/tools/$slug',
   component: ToolPage,
+});
+
+// Запуск embedded-инструмента (iframe), с переключателем «во весь экран».
+const toolRunRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/tools/$slug/run',
+  component: ToolRunPage,
 });
 
 // Заглушки-разделы сайдбара (Coming soon) — пункты кликабельны, навигация не висит.
@@ -48,6 +56,7 @@ const categoryRoute = createRoute({
 const routeTree = rootRoute.addChildren([
   indexRoute,
   toolRoute,
+  toolRunRoute,
   popularRoute,
   favoritesRoute,
   categoryRoute,

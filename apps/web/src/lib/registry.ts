@@ -22,6 +22,7 @@ const base = {
   longDescriptions: localized.optional(),
   icon: z.string().default('FileText'),
   tags: z.array(z.string()).default([]),
+  screenshots: z.array(z.string()).optional(),
   beta: z.boolean().optional(),
   hidden: z.boolean().optional(),
   isFeatured: z.boolean().optional(),

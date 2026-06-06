@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import sys
 from pathlib import Path
 from typing import Any
@@ -33,6 +34,8 @@ CATALOG_DIR = REPO_ROOT / "tools" / "catalog"
 INSTALLED_FILE = REPO_ROOT / "tools" / "installed.yml"
 COMPOSE_OUT = REPO_ROOT / "docker-compose.tools.yml"
 REGISTRY_OUT = REPO_ROOT / "tools" / "registry.json"
+# Скриншоты копируются в public портала и отдаются по URL /tools/<slug>/<file>.
+PORTAL_PUBLIC_TOOLS = REPO_ROOT / "apps" / "web" / "public" / "tools"
 
 EDGE_NETWORK = "akron-tools-edge"
 
@@ -176,6 +179,29 @@ def build_compose(manifests: list[dict[str, Any]], **opts: Any) -> dict[str, Any
     return compose
 
 
+def _collect_screenshots(slug: str, names: list[str]) -> list[str]:
+    """Копирует скриншоты инструмента в public портала, возвращает их URL.
+
+    Файлы лежат в tools/catalog/<slug>/screenshots/<name>; копируются в
+    apps/web/public/tools/<slug>/<name> → доступны порталу по URL /tools/<slug>/<name>.
+    Отсутствующие файлы пропускаются (деталка не падает на битой ссылке).
+    """
+    if not names:
+        return []
+    src_dir = CATALOG_DIR / slug / "screenshots"
+    dest_dir = PORTAL_PUBLIC_TOOLS / slug
+    urls: list[str] = []
+    for name in names:
+        src = src_dir / name
+        if not src.exists():
+            print(f"  ⚠ скриншот не найден, пропущен: {src.relative_to(REPO_ROOT)}")
+            continue
+        dest_dir.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, dest_dir / name)
+        urls.append(f"/tools/{slug}/{name}")
+    return urls
+
+
 def build_registry(manifests: list[dict[str, Any]], **opts: Any) -> dict[str, Any]:
     tools: list[dict[str, Any]] = []
     for manifest in manifests:
@@ -210,6 +236,11 @@ def build_registry(manifests: list[dict[str, Any]], **opts: Any) -> dict[str, An
         ):
             if key in manifest and manifest[key] is not None:
                 entry[key] = manifest[key]
+        screenshots = _collect_screenshots(
+            manifest["slug"], manifest.get("screenshots") or []
+        )
+        if screenshots:
+            entry["screenshots"] = screenshots
         sub_tools = manifest.get("subTools")
         if sub_tools:
             entry["subTools"] = [

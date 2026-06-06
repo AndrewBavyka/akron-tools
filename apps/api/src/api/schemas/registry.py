@@ -37,6 +37,7 @@ class EmbeddedTool(RegistryModel):
     long_descriptions: LocalizedString | None = None
     icon: str = "FileText"
     tags: list[str] = []
+    screenshots: list[str] = []
     beta: bool | None = None
     hidden: bool | None = None
     is_featured: bool | None = None

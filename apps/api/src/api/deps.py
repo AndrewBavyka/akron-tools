@@ -11,6 +11,7 @@ from .db.session import SessionLocal, get_db
 from .services.analytics import AnalyticsService, PostgresEventSink
 from .services.errors import ErrorLogService
 from .services.registry import RegistryService
+from .services.reviews import ReviewService
 from .storage.base import FileStorage
 
 __all__ = [
@@ -20,6 +21,7 @@ __all__ = [
     "get_error_log_service",
     "get_redis",
     "get_registry_service",
+    "get_review_service",
     "get_session_factory",
     "get_settings",
     "get_storage",
@@ -48,6 +50,12 @@ def get_error_log_service(
     db: Annotated[AsyncSession, Depends(get_db)],
 ) -> ErrorLogService:
     return ErrorLogService(db)
+
+
+def get_review_service(
+    db: Annotated[AsyncSession, Depends(get_db)],
+) -> ReviewService:
+    return ReviewService(db)
 
 
 def get_redis(request: Request) -> aioredis.Redis:

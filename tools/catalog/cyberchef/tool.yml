@@ -14,9 +14,10 @@ longDescriptions:
   en: 'Base64/hex, JWT, hashes, XML/JSON, regex, crypto — hundreds of data operations in-browser, nothing leaves.'
 icon: Database
 tags: [base64, hex, hash, jwt, encode, decode, regex, json, xml, kodirovanie, hesh]
-openMode: navigate
+openMode: iframe
 isFavorite: true
 addedAt: '2026-06-07'
+screenshots: [main.svg]
 
 docker:
   image: mpepping/cyberchef:latest

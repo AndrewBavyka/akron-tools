@@ -65,6 +65,9 @@ export interface ToolBase {
   /** Теги для поиска — в обоих языках. */
   tags: string[];
 
+  /** Скриншоты для детальной страницы (URL'ы, отдаёт API из registry.json). */
+  screenshots?: string[];
+
   /** Beta-функционал — показывается с пометкой. */
   beta?: boolean;
 

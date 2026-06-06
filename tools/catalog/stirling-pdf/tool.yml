@@ -30,10 +30,11 @@ tags:
     podpis,
     konvertaciya,
   ]
-openMode: navigate
+openMode: iframe
 isFeatured: true
 isFavorite: true
 addedAt: '2026-06-07'
+screenshots: [main.svg]
 
 docker:
   image: stirlingtools/stirling-pdf:latest-fat

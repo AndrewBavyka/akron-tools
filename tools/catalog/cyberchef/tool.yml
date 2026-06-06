@@ -1,0 +1,23 @@
+slug: cyberchef
+version: '1.0.0'
+category: data
+subdomain: chef
+
+names:
+  ru: 'CyberChef'
+  en: 'CyberChef'
+descriptions:
+  ru: 'Кодирование, шифры, хеши, форматы данных — «швейцарский нож» для данных'
+  en: 'Encoding, ciphers, hashes, data formats — the cyber Swiss-army knife'
+longDescriptions:
+  ru: 'Base64/hex, JWT, хеши, XML/JSON, regex, шифрование — сотни операций над данными в браузере, без отправки наружу.'
+  en: 'Base64/hex, JWT, hashes, XML/JSON, regex, crypto — hundreds of data operations in-browser, nothing leaves.'
+icon: Database
+tags: [base64, hex, hash, jwt, encode, decode, regex, json, xml, kodirovanie, hesh]
+openMode: navigate
+isFavorite: true
+addedAt: '2026-06-07'
+
+docker:
+  image: mpepping/cyberchef:latest
+  port: 8000

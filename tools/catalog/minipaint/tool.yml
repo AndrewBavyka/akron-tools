@@ -1,0 +1,24 @@
+slug: minipaint
+version: '1.0.0'
+category: images
+subdomain: paint
+
+names:
+  ru: 'miniPaint'
+  en: 'miniPaint'
+descriptions:
+  ru: 'Браузерный графический редактор: слои, фильтры, ретушь (аналог Photoshop)'
+  en: 'Browser image editor: layers, filters, retouching (Photoshop-like)'
+longDescriptions:
+  ru: 'Редактор изображений со слоями, фильтрами и инструментами выделения. Работает полностью в браузере.'
+  en: 'Image editor with layers, filters and selection tools. Runs fully in the browser.'
+icon: Image
+tags: [image, editor, layers, filters, photoshop, redaktor, sloi, filtry]
+openMode: navigate
+addedAt: '2026-06-07'
+
+docker:
+  # Community-образ (nginx + статика). Для air-gapped прод можно собрать свой —
+  # см. Dockerfile рядом и README.
+  image: pfav/minipaint:latest
+  port: 80

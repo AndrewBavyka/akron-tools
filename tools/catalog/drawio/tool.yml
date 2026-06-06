@@ -1,0 +1,22 @@
+slug: drawio
+version: '1.0.0'
+category: design
+subdomain: draw
+
+names:
+  ru: 'diagrams.net (draw.io)'
+  en: 'diagrams.net (draw.io)'
+descriptions:
+  ru: 'Профессиональные диаграммы: блок-схемы, UML, BPMN, сетевые схемы'
+  en: 'Professional diagrams: flowcharts, UML, BPMN, network diagrams'
+longDescriptions:
+  ru: 'Редактор диаграмм со множеством шаблонов и фигур. Работает офлайн, файлы можно хранить локально.'
+  en: 'Diagram editor with many templates and shapes. Works offline, files stay local.'
+icon: Palette
+tags: [diagram, flowchart, uml, bpmn, drawio, diagramma, blok-shema, shema]
+openMode: navigate
+addedAt: '2026-06-07'
+
+docker:
+  image: jgraph/drawio:latest
+  port: 8080

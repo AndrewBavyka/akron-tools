@@ -1,0 +1,22 @@
+slug: excalidraw
+version: '1.0.0'
+category: design
+subdomain: board
+
+names:
+  ru: 'Excalidraw'
+  en: 'Excalidraw'
+descriptions:
+  ru: 'Виртуальная доска для схем и набросков в рисованном стиле'
+  en: 'Virtual whiteboard for sketches and diagrams'
+longDescriptions:
+  ru: 'Доска для быстрых схем, вайрфреймов и набросков. Данные хранятся локально в браузере.'
+  en: 'Whiteboard for quick diagrams, wireframes and sketches. Data stays local in the browser.'
+icon: Palette
+tags: [whiteboard, diagram, sketch, draw, doska, shema, nabrosok]
+openMode: navigate
+addedAt: '2026-06-07'
+
+docker:
+  image: excalidraw/excalidraw:latest
+  port: 80

@@ -1,0 +1,27 @@
+slug: collabora
+version: '1.0.0'
+category: documents
+subdomain: office
+
+names:
+  ru: 'Collabora Online'
+  en: 'Collabora Online'
+descriptions:
+  ru: 'Онлайн-редактор документов, таблиц и презентаций (совместимо с MS Office)'
+  en: 'Online editor for documents, spreadsheets and presentations (MS Office compatible)'
+longDescriptions:
+  ru: 'Полноценный офисный пакет в браузере (на базе LibreOffice): docx/xlsx/pptx. Self-hosted, без облаков.'
+  en: 'Full office suite in the browser (LibreOffice-based): docx/xlsx/pptx. Self-hosted, no cloud.'
+icon: Files
+tags: [office, docx, xlsx, pptx, word, excel, dokumenty, tablicy, prezentacii]
+openMode: iframe
+addedAt: '2026-06-07'
+
+docker:
+  image: collabora/code:latest
+  port: 9980
+  env:
+    # Без интеграции с WOPI-хостом сам по себе CODE — это движок рендеринга.
+    # extra_params включает admin-консоль и отключает TLS внутри контура (терминирует Traefik).
+    extra_params: '--o:ssl.enable=false --o:ssl.termination=true'
+    DONT_GEN_SSL_CERT: 'true'

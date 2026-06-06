@@ -1,0 +1,18 @@
+slug: rembg
+version: '1.0.0'
+category: images
+# subdomain опущен намеренно: rembg — API-only (без UI). Попадает в docker-compose,
+# но НЕ в реестр портала (открывать пользователю нечего; вызывается из internal-тулов).
+
+names:
+  ru: 'rembg (удаление фона)'
+  en: 'rembg (background removal)'
+descriptions:
+  ru: 'API удаления фона с изображений (нейросеть, CPU)'
+  en: 'Background removal API for images (neural net, CPU)'
+icon: Image
+tags: [image, background, removal, fon, udalenie-fona]
+
+docker:
+  image: danielgatis/rembg:latest-cpu
+  port: 7000

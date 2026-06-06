@@ -14,15 +14,41 @@
 name: akron-tools
 
 services:
+  # Прокси docker-сокета: Traefik общается с Docker API по HTTP через него, а не
+  # держит сырой сокет. Это и безопаснее (read-only, белый список эндпоинтов — важно
+  # для закрытого контура), и обходит проблему доступа Traefik v3 к сокету Docker Desktop.
+  docker-socket-proxy:
+    image: tecnativa/docker-socket-proxy:0.3.0
+    container_name: at-docker-proxy
+    environment:
+      CONTAINERS: '1'
+      NETWORKS: '1'
+      SERVICES: '1'
+      TASKS: '1'
+      # Остальное запрещено (POST, exec, образы и т.п.) — Traefik только читает.
+    volumes:
+      # Путь к docker-сокету хоста. Linux/прод — /var/run/docker.sock; Docker Desktop
+      # (macOS) — ~/.docker/run/docker.sock, задаётся через DOCKER_SOCK в .env.
+      - ${DOCKER_SOCK:-/var/run/docker.sock}:/var/run/docker.sock:ro
+    networks:
+      - edge
+    restart: unless-stopped
+
   traefik:
-    image: traefik:v3.3
+    image: traefik:v3.7
     container_name: at-traefik
+    depends_on:
+      - docker-socket-proxy
     command:
       - --providers.docker=true
+      - --providers.docker.endpoint=tcp://docker-socket-proxy:2375
       - --providers.docker.exposedbydefault=false
       - --providers.docker.network=akron-tools-edge
       - --entrypoints.web.address=:80
       - --entrypoints.websecure.address=:443
+      # Дашборд Traefik (диагностика роутеров) — только на localhost-порту 8090.
+      - --api.dashboard=true
+      - --api.insecure=true
       # Динамическая конфигурация (TLS в проде) — из примонтированного файла.
       - --providers.file.directory=/etc/traefik/dynamic
       - --providers.file.watch=true
@@ -31,7 +57,6 @@ services:
       - '${TRAEFIK_HTTPS_PORT:-443}:443'
       - '127.0.0.1:${TRAEFIK_DASHBOARD_PORT:-8090}:8080'
     volumes:
-      - /var/run/docker.sock:/var/run/docker.sock:ro
       - ./infra/traefik/dynamic:/etc/traefik/dynamic:ro
       - ./infra/traefik/certs:/certs:ro
     networks:

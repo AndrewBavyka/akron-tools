@@ -1,7 +1,7 @@
 import { isEmbeddedTool } from '@browserytools/tools-registry';
 import { pickLocalized } from '@browserytools/ui';
 import { Button, Spinner } from '@heroui/react';
-import { useNavigate, useParams } from '@tanstack/react-router';
+import { useNavigate, useParams, useRouter } from '@tanstack/react-router';
 import { ArrowLeft, Expand, ExternalLink } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -18,16 +18,18 @@ import { NotFound } from '@/routes/not-found';
 export function ToolRunPage() {
   const { slug } = useParams({ from: '/tools/$slug/run' });
   const navigate = useNavigate();
+  const router = useRouter();
   const { t, i18n } = useTranslation('tools');
   const manifest = useToolBySlug(slug);
   const { isLoading } = useRegistryStatus();
   const frameWrapRef = useRef<HTMLDivElement>(null);
 
   // Если инструмент navigate/newtab — здесь его не рендерим, уводим на внешний URL.
+  // replace: не оставляем /run в истории, чтобы «Назад» работала предсказуемо.
   useEffect(() => {
     if (manifest && isEmbeddedTool(manifest) && manifest.openMode !== 'iframe') {
       openExternal(manifest.url, manifest.openMode === 'newtab');
-      void navigate({ to: '/tools/$slug', params: { slug } });
+      void navigate({ to: '/tools/$slug', params: { slug }, replace: true });
     }
   }, [manifest, slug, navigate]);
 
@@ -50,11 +52,7 @@ export function ToolRunPage() {
   return (
     <div className="flex h-[calc(100vh-1rem)] flex-col gap-2 p-2">
       <div className="flex items-center gap-2 px-1">
-        <Button
-          variant="ghost"
-          size="sm"
-          onPress={() => navigate({ to: '/tools/$slug', params: { slug } })}
-        >
+        <Button variant="ghost" size="sm" onPress={() => router.history.back()}>
           <ArrowLeft size={16} aria-hidden={true} />
           {t('detail.back')}
         </Button>
